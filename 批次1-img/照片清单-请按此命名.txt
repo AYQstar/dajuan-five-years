@@ -1,0 +1,79 @@
+【文旅篇实景照片清单】
+把对应的照片按下面的文件名放进本目录（img/），H5 会自动显示；
+没放的照片会先显示水彩占位图，不影响交互。建议尺寸 800×600 以上，横图。
+
+tour-qifeng.jpg      必鲁图峰（世界最高沙山）
+tour-mingsha.jpg     鸣沙区
+tour-lake.jpg        彩色湖泊群（海子）
+tour-temple.jpg      巴丹吉林庙（沙漠故宫）
+tour-spring.jpg      音德日图神泉
+tour-rd1.jpg         申遗成功（2024·7 大会/证书现场）
+tour-rd2.jpg         走向世界（巴黎/布鲁塞尔影像展）
+tour-rd3.jpg         申遗两周年（游客/景区场景）
+tour-role-guide.jpg  牧民新身份·沙漠向导
+tour-role-stay.jpg   牧民新身份·民宿经营者
+tour-role-talk.jpg   牧民新身份·生态讲解员
+
+【驼业富民篇实景照片清单】
+camel-chain-breed.jpg   养殖·奶源基地（骆驼群/标准化养殖场）
+camel-chain-buy.jpg     收购·家门口交奶（挤奶/奶站收购）
+camel-chain-check.jpg   检测·驼奶检测中心
+camel-chain-sci.jpg     科研·中哈骆驼研究院（胚胎移植/实验室）
+camel-chain-make.jpg    加工·驼产品生产线/产品陈列
+camel-chain-brand.jpg   品牌·"世界驼奶之都"授牌/国际大会
+camel-evt-isocard.jpg   国际骆驼研究与发展大会现场
+camel-evt-harvest.jpg   神驼驼奶丰收节/白皮书发布
+camel-evt-skill.jpg     挤驼奶技能比赛
+
+【天然碱业篇实景照片清单】
+soda-tl-2020.jpg     2020·6 开工奠基（打桩/开工现场）
+soda-tl-2023.jpg     2023·6 一期建成投产
+soda-tl-2024.jpg     2024 全面达产达标（生产线/中央控制室）
+soda-tl-2025.jpg     2025·12 二期建成投产
+soda-tl-2026.jpg     2026·5 碳回收项目投料试车
+soda-tl-pv.jpg       12万千瓦光伏项目施工现场
+soda-use-glass.jpg   玻璃（玻璃生产线/玻璃制品）
+soda-use-food.jpg    食品（食品级小苏打/面点）
+soda-use-li.jpg      碳酸锂（新能源材料场景）
+soda-use-feed.jpg    饲料（饲料/养殖场景）
+soda-use-mat.jpg     新材料（新材料产品场景）
+
+【教育体育篇实景照片清单】
+edu-s-class.jpg   智慧课堂（数字化教学设备/教室/联合教研）
+edu-s-break.jpg   活力大课间（操场课间活动）
+edu-s-club.jpg    特色社团（社团活动）
+edu-s-sports.jpg  校园运动会（田径/跳远/接力比赛）
+edu-p-cup.jpg     "旗长杯"校园足球联赛（比赛现场/绿茵场）
+
+【医疗卫生篇实景照片清单】
+health-h-dialysis.jpg  血液透析室（透析治疗/病房）
+health-h-bld.jpg       医技楼/传染病区/疾控实验室外观
+health-h-ct.jpg        64排CT设备
+health-h-us.jpg        四维彩超检查
+health-h-lap.jpg       腹腔镜手术/设备
+health-h-icu.jpg       重症监护病房
+health-h-hd.jpg        血透室内部
+health-h-pcr.jpg       PCR/方舱实验室
+health-h-mongol.jpg    蒙医药（专家工作室/五疗科/一人一方）
+
+【住建宜居篇实景照片清单】
+housing-hs-old.jpg     老旧小区改造后（道路/绿化/安防）
+housing-hs-area.jpg    改造片区整体面貌
+housing-hs-shanty.jpg  棚户区改扩翻后
+housing-hs-lift.jpg    加装电梯
+housing-hs-center.jpg  阳光社区服务中心
+
+【守边固防篇实景照片清单】
+border-bd-water.jpg    集中供水点/净水设备/供水管网
+border-bd-power.jpg    风光互补发电/产业冷库/通电升级
+border-bd-road.jpg     戈壁柏油路/乡道
+border-bd-net.jpg      通信基站/牧区信号
+border-bd-camel.jpg    标准化驼产业基地/牧民养驼
+border-bd-nima.jpg     尼玛老人一家/"8号点"戍边
+
+【生态治沙篇实景照片清单】
+eco-autumn.jpg   巴丹吉林镇秋景（街边公园/绿化）
+eco-wetland.jpg  湿地秋景（芦苇/水鸟）
+
+【补充】
+soda-saltlake.jpg 天然碱湖（粉红湖/盐湖实景）
