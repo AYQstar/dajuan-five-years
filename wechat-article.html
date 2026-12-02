@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>答卷·奋进五年丨五载绘绿沙海间（公众号SVG交互版）</title></head>
+<body style="margin:0 auto;max-width:677px;background:#f6efdd;padding:12px 0 30px;">
+
+<!-- ===== 标题区（普通HTML，公众号可识别） ===== -->
+<section style="margin:0;padding:10px 16px 2px;text-align:center;">
+  <p style="font-size:14px;color:#a2917a;letter-spacing:4px;margin:0;">答卷 · 奋进五年</p>
+  <p style="font-size:24px;font-weight:700;color:#4e7a3a;margin:8px 0 0;letter-spacing:3px;">五载绘绿沙海间</p>
+  <p style="font-size:12px;color:#a2917a;margin:6px 0 0;">阿拉善右旗生态治沙篇 · 点击画面，看见绿色生长</p>
+</section>
+<section style="margin:0;padding:8px 20px 4px;">
+  <p style="font-size:14px;line-height:1.9;color:#5c5240;margin:0;text-indent:2em;">从巴丹吉林沙漠东南缘到雅布赖山南麓，从蒙甘交界风沙口到广袤草原深处。作为"三北"工程六期建设的重要内容，一项项重点工程接续实施，一道道绿色屏障不断向沙海深处延伸。</p>
+</section>
+
+<!-- ===== SVG1 · 数字答卷卡（静态） ===== -->
+<section style="margin:6px 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 176" style="display:block;width:100%;height:auto;">
+  <rect x="4" y="4" width="242" height="78" rx="10" fill="#eef3e2"/><text x="125" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#4e7a3a">458<tspan font-size="13" fill="#4e7a3a"> 万亩</tspan></text><text x="125" y="66" text-anchor="middle" font-size="12" fill="#5c5240">累计完成生态建设</text>
+  <rect x="254" y="4" width="242" height="78" rx="10" fill="#f7ecdf"/><text x="375" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#a4553d">11.38<tspan font-size="13" fill="#a4553d"> 万亩</tspan></text><text x="375" y="66" text-anchor="middle" font-size="12" fill="#5c5240">肉苁蓉人工接种</text>
+  <rect x="4" y="90" width="242" height="78" rx="10" fill="#f7f0dd"/><text x="125" y="126" text-anchor="middle" font-size="26" font-weight="700" fill="#8a6320">1135→5480<tspan font-size="13" fill="#8a6320"> 亩</tspan></text><text x="125" y="152" text-anchor="middle" font-size="12" fill="#5c5240">镇区绿化管护面积</text>
+  <rect x="254" y="90" width="242" height="78" rx="10" fill="#eaf0e4"/><text x="375" y="126" text-anchor="middle" font-size="26" font-weight="700" fill="#4e7a3a">3<tspan font-size="13" fill="#4e7a3a"> 个</tspan></text><text x="375" y="152" text-anchor="middle" font-size="12" fill="#5c5240">万亩肉苁蓉种植基地</text>
+</svg>
+</section>
+
+<!-- ===== SVG2 · 沙退绿进（点击切换，淡入淡出） ===== -->
+<section style="margin:6px 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 402" style="display:block;width:100%;height:auto;">
+  <defs>
+    <pattern id="w2cfg" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0,0 H30 M0,0 V30" stroke="#c9a86a" stroke-width="2" fill="none"/></pattern>
+  </defs>
+  <!-- 五年前·黄沙（默认显示） -->
+  <g id="w2-past" opacity="1">
+    <rect width="500" height="330" fill="#f3e8d0"/>
+    <circle cx="428" cy="52" r="18" fill="#e8d3a8" opacity="0.7"/>
+    <path d="M0,178 Q90,142 180,172 Q270,202 360,170 Q450,142 500,174 L500,330 L0,330 Z" fill="#dcbd82"/>
+    <path d="M0,238 Q120,206 250,234 Q380,262 500,230 L500,330 L0,330 Z" fill="#cfae72"/>
+    <path d="M40,118 Q80,106 120,118 M300,88 Q340,76 380,88 M180,148 Q220,136 260,148 M420,140 Q455,130 490,142" stroke="#b99a62" stroke-width="2.5" fill="none" stroke-dasharray="10 8" stroke-linecap="round" opacity="0.8"/>
+    <g stroke="#a98a5a" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M110,270 v-18 m0,6 l-9,-9 m9,9 l9,-10"/><path d="M330,296 v-15 m0,5 l-8,-8 m8,8 l8,-9"/><path d="M430,300 v-14 m0,5 l-8,-8 m8,8 l8,-8"/>
+    </g>
+    <rect x="150" y="14" width="200" height="28" rx="14" fill="#fdfaf2" opacity="0.95" stroke="#c9a86a" stroke-width="1.5"/>
+    <text x="250" y="33" text-anchor="middle" font-size="14" fill="#8a6320">五年前 · 黄沙漫卷</text>
+    <animate attributeName="opacity" to="0" dur="0.5s" fill="freeze" begin="w2-bn.click"/>
+    <animate attributeName="opacity" to="1" dur="0.5s" fill="freeze" begin="w2-bp.click"/>
+  </g>
+  <!-- 如今·绿洲（点击后淡入） -->
+  <g id="w2-now" opacity="0" pointer-events="none">
+    <rect width="500" height="330" fill="#e6efd8"/>
+    <circle cx="428" cy="52" r="22" fill="#f0cf8e" opacity="0.9"/>
+    <path d="M0,196 Q100,170 200,190 Q300,212 400,190 Q455,178 500,192 L500,330 L0,330 Z" fill="#d9c08a"/>
+    <rect y="210" width="500" height="120" fill="#e2df9f"/>
+    <rect y="210" width="500" height="120" fill="url(#w2cfg)" opacity="0.9"/>
+    <path d="M0,198 Q100,174 200,193 Q300,214 400,193 Q455,182 500,195 L500,216 Q250,228 0,216 Z" fill="#8fb573" opacity="0.55"/>
+    <g><ellipse cx="80" cy="248" rx="15" ry="9" fill="#6f9c53"/><ellipse cx="170" cy="272" rx="16" ry="10" fill="#6f9c53"/><ellipse cx="258" cy="246" rx="14" ry="9" fill="#6f9c53"/><ellipse cx="345" cy="276" rx="17" ry="10" fill="#6f9c53"/><ellipse cx="430" cy="250" rx="14" ry="9" fill="#6f9c53"/></g>
+    <g stroke="#7c5330" stroke-width="2" stroke-linecap="round">
+      <line x1="130" y1="300" x2="130" y2="284"/><ellipse cx="130" cy="279" rx="8" ry="6" fill="#6f9c53"/>
+      <line x1="290" y1="306" x2="290" y2="289"/><ellipse cx="290" cy="284" rx="8" ry="6" fill="#6f9c53"/>
+      <line x1="400" y1="298" x2="400" y2="282"/><ellipse cx="400" cy="277" rx="8" ry="6" fill="#6f9c53"/>
+    </g>
+    <g stroke-linecap="round">
+      <line x1="310" y1="252" x2="310" y2="228" stroke="#7c5330" stroke-width="3.5"/><circle cx="310" cy="216" r="16" fill="#5e8f47"/><circle cx="300" cy="222" r="10" fill="#7aa85e"/><circle cx="321" cy="223" r="9" fill="#7aa85e"/>
+      <line x1="468" y1="262" x2="468" y2="242" stroke="#7c5330" stroke-width="3.5"/><circle cx="468" cy="230" r="14" fill="#5e8f47"/><circle cx="459" cy="236" r="9" fill="#7aa85e"/><circle cx="478" cy="236" r="8" fill="#7aa85e"/>
+    </g>
+    <rect x="150" y="14" width="200" height="28" rx="14" fill="#fdfaf2" opacity="0.95" stroke="#6f9c53" stroke-width="1.5"/>
+    <text x="250" y="33" text-anchor="middle" font-size="14" fill="#4e7a3a">如今 · 绿进沙退</text>
+    <animate attributeName="opacity" to="1" dur="1s" fill="freeze" begin="w2-bn.click"/>
+    <animate attributeName="opacity" to="0" dur="0.5s" fill="freeze" begin="w2-bp.click"/>
+  </g>
+  <!-- 切换按钮 -->
+  <g id="w2-bp" style="cursor:pointer;">
+    <rect x="40" y="348" width="200" height="40" rx="20" fill="#f3e8d0" stroke="#c9a86a" stroke-width="2" pointer-events="all"/>
+    <text x="140" y="373" text-anchor="middle" font-size="15" fill="#8a6320">① 五年前 · 黄沙</text>
+  </g>
+  <g id="w2-bn" style="cursor:pointer;">
+    <rect x="260" y="348" width="200" height="40" rx="20" fill="#6f9c53" stroke="#4e7a3a" stroke-width="2" pointer-events="all"/>
+    <text x="360" y="373" text-anchor="middle" font-size="15" fill="#fdfaf2">② 如今 · 绿洲</text>
+  </g>
+</svg>
+</section>
+
+<!-- ===== SVG3 · 草方格三步（点击切换画面与讲解） ===== -->
+<section style="margin:6px 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360" style="display:block;width:100%;height:auto;">
+  <defs><pattern id="w3cfg" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0,0 H34 M0,0 V34" stroke="#c9a86a" stroke-width="2.2" fill="none"/></pattern></defs>
+  <rect width="500" height="300" rx="12" fill="#f8f2e2" stroke="#e5dcc5"/>
+  <circle cx="440" cy="46" r="19" fill="#f0cf8e" opacity="0.9"/>
+  <path d="M0,146 Q120,108 240,138 Q360,166 500,126 L500,300 L0,300 Z" fill="#eed9a8"/>
+  <path d="M0,203 Q150,172 300,196 Q400,210 500,194 L500,300 L0,300 Z" fill="#e4cb92"/>
+  <path d="M0,203 Q150,172 300,196 Q400,210 500,194 L500,300 L0,300 Z" fill="url(#w3cfg)" opacity="0.5"/>
+  <g opacity="0.4" stroke="#7c5330" stroke-width="2" stroke-linecap="round">
+    <line x1="120" y1="236" x2="120" y2="220"/><ellipse cx="120" cy="213" rx="13" ry="8" fill="#8fb573"/>
+    <line x1="392" y1="228" x2="392" y2="213"/><ellipse cx="392" cy="206" rx="12" ry="8" fill="#8fb573"/>
+    <line x1="215" y1="262" x2="215" y2="247"/><ellipse cx="215" cy="240" rx="12" ry="8" fill="#8fb573"/>
+  </g>
+  <!-- 步骤1：扎草方格 -->
+  <g id="w3-hl1" opacity="1">
+    <g stroke="#b9822f" stroke-width="3" stroke-linecap="round" opacity="0.95"><path d="M95,226 h120 M92,242 h126 M98,258 h116"/><path d="M118,212 v56 M152,209 v60 M186,212 v56"/></g>
+    <circle cx="262" cy="238" r="34" fill="none" stroke="#6f9c53" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="262" cy="212" r="6.5" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+    <path d="M262,219 q-5,11 -3,18" stroke="#4a6a9e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M262,224 l17,9" stroke="#e8c39a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M259,237 l-6,12 M259,237 l7,11" stroke="#7c5330" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g stroke="#c9a86a" stroke-width="2.5" stroke-linecap="round"><path d="M284,228 l8,-7 M287,233 l9,-6 M283,237 l8,-5"/></g>
+    <text x="180" y="192" text-anchor="middle" font-size="13" fill="#b9822f">① 扎草方格</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w3-b1.click"/>
+    <animate attributeName="opacity" to="0.12" dur="0.35s" fill="freeze" begin="w3-b2.click"/>
+    <animate attributeName="opacity" to="0.12" dur="0.35s" fill="freeze" begin="w3-b3.click"/>
+  </g>
+  <!-- 步骤2：栽沙生苗 -->
+  <g id="w3-hl2" opacity="0.12">
+    <g stroke="#7c5330" stroke-width="2.4" fill="none" stroke-linecap="round"><line x1="300" y1="246" x2="300" y2="224"/><path d="M300,230 l-10,-10 M300,234 l10,-11 M300,226 l-6,-9 M300,228 l7,-8"/></g>
+    <ellipse cx="300" cy="215" rx="16" ry="10" fill="#6f9c53"/><ellipse cx="291" cy="210" rx="8" ry="5" fill="#8fb573"/>
+    <g stroke="#c9a86a" stroke-width="3" stroke-linecap="round"><line x1="293" y1="248" x2="293" y2="238"/><line x1="300" y1="249" x2="300" y2="236"/><line x1="307" y1="248" x2="307" y2="240"/></g>
+    <circle cx="300" cy="236" r="4" fill="#c05a44"/>
+    <circle cx="300" cy="230" r="30" fill="none" stroke="#c05a44" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="300" y="188" text-anchor="middle" font-size="12" fill="#a4553d">② 栽沙生苗 · 肉苁蓉</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w3-b2.click"/>
+    <animate attributeName="opacity" to="0.12" dur="0.35s" fill="freeze" begin="w3-b1.click"/>
+    <animate attributeName="opacity" to="0.12" dur="0.35s" fill="freeze" begin="w3-b3.click"/>
+  </g>
+  <!-- 步骤3：长效管护 -->
+  <g id="w3-hl3" opacity="0.12">
+    <circle cx="128" cy="234" r="36" fill="none" stroke="#4e7a3a" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="118" cy="210" r="6" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+    <path d="M118,217 q4,11 2,18" stroke="#4e7a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M118,222 l-13,8" stroke="#e8c39a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M120,235 l-5,12 M120,235 l6,11" stroke="#7c5330" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="146" cy="214" r="6" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+    <path d="M146,221 q-4,11 -2,17" stroke="#8a6320" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M146,226 l12,9" stroke="#e8c39a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M144,238 l-5,11 M144,238 l7,10" stroke="#7c5330" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g stroke="#7c5330" stroke-width="2" stroke-linecap="round"><line x1="102" y1="262" x2="102" y2="254"/><line x1="120" y1="266" x2="120" y2="258"/><line x1="140" y1="266" x2="140" y2="258"/><line x1="158" y1="262" x2="158" y2="254"/></g>
+    <g fill="#8fb573"><ellipse cx="102" cy="251" rx="5" ry="4"/><ellipse cx="120" cy="255" rx="5" ry="4"/><ellipse cx="140" cy="255" rx="5" ry="4"/><ellipse cx="158" cy="251" rx="5" ry="4"/></g>
+    <text x="120" y="180" text-anchor="middle" font-size="13" fill="#4e7a3a">③ 长效管护</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w3-b3.click"/>
+    <animate attributeName="opacity" to="0.12" dur="0.35s" fill="freeze" begin="w3-b1.click"/>
+    <animate attributeName="opacity" to="0.12" dur="0.35s" fill="freeze" begin="w3-b2.click"/>
+  </g>
+  <!-- 讲解气泡 -->
+  <g id="w3-cb1" opacity="1">
+    <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#6f9c53" stroke-width="1.5" opacity="0.97"/>
+    <text x="250" y="277" text-anchor="middle" font-size="14" fill="#4e7a3a">麦草扎入沙中 · 一格一格，锁住流沙</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w3-b1.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w3-b2.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w3-b3.click"/>
+  </g>
+  <g id="w3-cb2" opacity="0">
+    <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#c05a44" stroke-width="1.5" opacity="0.97"/>
+    <text x="250" y="277" text-anchor="middle" font-size="14" fill="#a4553d">梭梭扎根固沙 · 根上接种肉苁蓉，治沙又增收</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w3-b2.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w3-b1.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w3-b3.click"/>
+  </g>
+  <g id="w3-cb3" opacity="0">
+    <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#4e7a3a" stroke-width="1.5" opacity="0.97"/>
+    <text x="250" y="277" text-anchor="middle" font-size="14" fill="#4e7a3a">三分造、七分管 · 补植补造，绿色留得住</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w3-b3.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w3-b1.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w3-b2.click"/>
+  </g>
+  <!-- 步骤按钮 -->
+  <g id="w3-b1" style="cursor:pointer;"><rect x="14" y="312" width="150" height="36" rx="18" fill="#6f9c53" pointer-events="all"/><text x="89" y="335" text-anchor="middle" font-size="14" fill="#fdfaf2">① 扎草方格</text></g>
+  <g id="w3-b2" style="cursor:pointer;"><rect x="175" y="312" width="150" height="36" rx="18" fill="#fbf6ea" stroke="#b5c9a0" stroke-width="1.5" pointer-events="all"/><text x="250" y="335" text-anchor="middle" font-size="14" fill="#5c5240">② 栽沙生苗</text></g>
+  <g id="w3-b3" style="cursor:pointer;"><rect x="336" y="312" width="150" height="36" rx="18" fill="#fbf6ea" stroke="#b5c9a0" stroke-width="1.5" pointer-events="all"/><text x="411" y="335" text-anchor="middle" font-size="14" fill="#5c5240">③ 长效管护</text></g>
+</svg>
+</section>
+
+<!-- ===== SVG4 · 一图看五年（点击印记点亮） ===== -->
+<section style="margin:6px 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 576" style="display:block;width:100%;height:auto;">
+  <defs><pattern id="w4cfg" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0,0 H26 M0,0 V26" stroke="#6f9c53" stroke-width="2" fill="none"/></pattern></defs>
+  <rect width="500" height="520" rx="12" fill="#f8f2e2" stroke="#e5dcc5"/>
+  <g opacity="0.6"><circle cx="450" cy="48" r="16" fill="none" stroke="#b09a72" stroke-width="1.5"/><path d="M450,36 l5,15 -5,-4 -5,4 Z" fill="#b09a72"/><text x="450" y="76" text-anchor="middle" font-size="11" fill="#8a7a63">北</text></g>
+  <path d="M62,96 Q46,210 60,320 Q70,420 54,494" stroke="#a98a5a" stroke-width="2" stroke-dasharray="8 7" fill="none" opacity="0.7"/>
+  <text x="30" y="128" font-size="12" fill="#a98a5a" letter-spacing="4" transform="rotate(90 30,128)" opacity="0">.</text>
+  <path d="M95,88 Q200,56 300,80 Q396,102 406,170 Q414,226 340,256 Q250,292 160,262 Q80,238 78,170 Q82,112 95,88 Z" fill="#eed9a8" stroke="#dcbd82" stroke-width="2.5"/>
+  <path d="M132,152 q42,-18 84,0 M242,132 q42,-16 82,2 M182,206 q46,-18 96,0 M300,196 q36,-14 70,2" stroke="#cfae72" stroke-width="2" fill="none" stroke-dasharray="9 7" stroke-linecap="round" opacity="0.85"/>
+  <text x="242" y="172" text-anchor="middle" font-size="16" fill="#8a6320" letter-spacing="2">巴丹吉林沙漠</text>
+  <path d="M296,394 L338,350 L364,378 L398,338 L432,372 L458,356 L474,382 L474,396 L296,396 Z" fill="#c9a06a" opacity="0.85"/>
+  <text x="404" y="414" text-anchor="middle" font-size="12" fill="#8a6320">雅布赖山</text>
+  <g opacity="0.55"><circle cx="322" cy="326" r="5" fill="#8fb573"/><circle cx="366" cy="308" r="5" fill="#8fb573"/><circle cx="352" cy="356" r="5" fill="#8fb573"/></g>
+  <g opacity="0.75"><rect x="128" y="424" width="24" height="16" fill="#d9c08a" stroke="#7c5330" stroke-width="1.5"/><path d="M125,424 L140,412 L155,424 Z" fill="#c05a44" opacity="0.8"/></g>
+  <text x="140" y="458" text-anchor="middle" font-size="12" fill="#5c5240">巴丹吉林镇</text>
+  <!-- 高亮1：工程固沙 -->
+  <g id="w4-hl1" opacity="1">
+    <path d="M298,258 Q364,244 406,192 L418,206 Q372,262 304,276 Z" fill="url(#w4cfg)" opacity="0.9" stroke="#6f9c53" stroke-width="1.5"/>
+    <g stroke="#4e7a3a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M348,158 L322,112 M322,112 l-3,13 M322,112 l12,6"/></g>
+    <text x="330" y="100" text-anchor="middle" font-size="12" fill="#4e7a3a">向沙海深处延伸</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w4-m1.click;w4-b1.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w4-m2.click;w4-b2.click;w4-m3.click;w4-b3.click;w4-m4.click;w4-b4.click"/>
+  </g>
+  <!-- 高亮2：蒙甘联防 -->
+  <g id="w4-hl2" opacity="0">
+    <g stroke-linecap="round">
+      <line x1="96" y1="304" x2="96" y2="262" stroke="#7c5330" stroke-width="2.5"/><path d="M96,262 L130,271 L96,281 Z" fill="#6f9c53"/><text x="112" y="256" font-size="12" fill="#4e7a3a">阿右旗</text>
+      <line x1="96" y1="356" x2="96" y2="316" stroke="#7c5330" stroke-width="2.5"/><path d="M96,316 L130,325 L96,334 Z" fill="#c05a44"/><text x="112" y="312" font-size="12" fill="#a4553d">民勤县</text>
+    </g>
+    <path d="M92,286 Q150,322 92,352" stroke="#6f9c53" stroke-width="2.5" fill="none" stroke-dasharray="7 6"/>
+    <circle cx="136" cy="320" r="13" fill="#fdfaf2" stroke="#6f9c53" stroke-width="2"/>
+    <path d="M130,320 h12 M130,320 l3,-3 m-3,3 l3,3 M142,320 l-3,-3 m3,3 l-3,3" stroke="#4e7a3a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w4-m2.click;w4-b2.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w4-m1.click;w4-b1.click;w4-m3.click;w4-b3.click;w4-m4.click;w4-b4.click"/>
+  </g>
+  <!-- 高亮3：肉苁蓉 -->
+  <g id="w4-hl3" opacity="0">
+    <g fill="none" stroke="#c05a44" stroke-width="2" stroke-dasharray="5 4"><circle cx="322" cy="326" r="12"/><circle cx="366" cy="308" r="12"/><circle cx="352" cy="356" r="12"/></g>
+    <g stroke="#c9a86a" stroke-width="3" stroke-linecap="round"><line x1="322" y1="340" x2="322" y2="333"/><line x1="366" y1="322" x2="366" y2="315"/><line x1="352" y1="370" x2="352" y2="363"/></g>
+    <text x="238" y="330" text-anchor="middle" font-size="30" font-weight="700" fill="#a4553d">11.38</text>
+    <text x="238" y="350" text-anchor="middle" font-size="13" fill="#8a6320">万亩 · 肉苁蓉接种</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w4-m3.click;w4-b3.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w4-m1.click;w4-b1.click;w4-m2.click;w4-b2.click;w4-m4.click;w4-b4.click"/>
+  </g>
+  <!-- 高亮4：城镇管护 -->
+  <g id="w4-hl4" opacity="0">
+    <circle cx="140" cy="430" r="26" fill="none" stroke="#4e7a3a" stroke-width="2" stroke-dasharray="6 5"/>
+    <g stroke="#4e7a3a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M200,440 Q216,392 236,368 M236,368 l-12,4 M236,368 l-2,12"/></g>
+    <rect x="186" y="450" width="26" height="12" fill="#d9c08a" stroke="#8a6320" stroke-width="1.5"/>
+    <rect x="220" y="402" width="26" height="60" fill="#8fb573" stroke="#4e7a3a" stroke-width="1.5"/>
+    <text x="199" y="476" text-anchor="middle" font-size="11" fill="#8a6320">1135</text>
+    <text x="233" y="396" text-anchor="middle" font-size="11" font-weight="700" fill="#4e7a3a">5480</text>
+    <text x="262" y="436" font-size="12" fill="#4e7a3a">管护面积</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w4-m4.click;w4-b4.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w4-m1.click;w4-b1.click;w4-m2.click;w4-b2.click;w4-m3.click;w4-b3.click"/>
+  </g>
+  <!-- 数字印记（可点击） -->
+  <g id="w4-m1" style="cursor:pointer;" pointer-events="all"><circle cx="300" cy="188" r="14" fill="#6f9c53" stroke="#fdfaf2" stroke-width="2.5"/><text x="300" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#fdfaf2">1</text></g>
+  <g id="w4-m2" style="cursor:pointer;" pointer-events="all"><circle cx="72" cy="302" r="14" fill="#6f9c53" stroke="#fdfaf2" stroke-width="2.5"/><text x="72" y="307" text-anchor="middle" font-size="14" font-weight="700" fill="#fdfaf2">2</text></g>
+  <g id="w4-m3" style="cursor:pointer;" pointer-events="all"><circle cx="346" cy="340" r="14" fill="#6f9c53" stroke="#fdfaf2" stroke-width="2.5"/><text x="346" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#fdfaf2">3</text></g>
+  <g id="w4-m4" style="cursor:pointer;" pointer-events="all"><circle cx="140" cy="430" r="14" fill="#6f9c53" stroke="#fdfaf2" stroke-width="2.5"/><text x="140" y="435" text-anchor="middle" font-size="14" font-weight="700" fill="#fdfaf2">4</text></g>
+  <!-- 讲解气泡 -->
+  <g id="w4-cb1" opacity="1">
+    <rect x="28" y="464" width="444" height="42" rx="21" fill="#fdfaf2" stroke="#6f9c53" stroke-width="1.5" opacity="0.97"/>
+    <text x="250" y="482" text-anchor="middle" font-size="13.5" fill="#4e7a3a">"三北"六期 · 东南缘流沙区治理加快推进</text>
+    <text x="250" y="499" text-anchor="middle" font-size="11.5" fill="#8a7a63">草方格铺向沙海深处，锁住流动沙丘</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w4-m1.click;w4-b1.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w4-m2.click;w4-b2.click;w4-m3.click;w4-b3.click;w4-m4.click;w4-b4.click"/>
+  </g>
+  <g id="w4-cb2" opacity="0">
+    <rect x="28" y="464" width="444" height="42" rx="21" fill="#fdfaf2" stroke="#6f9c53" stroke-width="1.5" opacity="0.97"/>
+    <text x="250" y="482" text-anchor="middle" font-size="13.5" fill="#4e7a3a">携手甘肃民勤 · 跨区域联防联治</text>
+    <text x="250" y="499" text-anchor="middle" font-size="11.5" fill="#8a7a63">共同构筑防风固沙生态屏障</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w4-m2.click;w4-b2.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w4-m1.click;w4-b1.click;w4-m3.click;w4-b3.click;w4-m4.click;w4-b4.click"/>
+  </g>
+  <g id="w4-cb3" opacity="0">
+    <rect x="28" y="464" width="444" height="42" rx="21" fill="#fdfaf2" stroke="#c05a44" stroke-width="1.5" opacity="0.97"/>
+    <text x="250" y="482" text-anchor="middle" font-size="13.5" fill="#a4553d">阿拉腾朝格 · 曼德拉 · 雅布赖 3个万亩基地</text>
+    <text x="250" y="499" text-anchor="middle" font-size="11.5" fill="#8a7a63">治沙与增收同频共进</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w4-m3.click;w4-b3.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w4-m1.click;w4-b1.click;w4-m2.click;w4-b2.click;w4-m4.click;w4-b4.click"/>
+  </g>
+  <g id="w4-cb4" opacity="0">
+    <rect x="28" y="464" width="444" height="42" rx="21" fill="#fdfaf2" stroke="#4e7a3a" stroke-width="1.5" opacity="0.97"/>
+    <text x="250" y="482" text-anchor="middle" font-size="13.5" fill="#4e7a3a">巴丹吉林镇及周边绿化管护</text>
+    <text x="250" y="499" text-anchor="middle" font-size="11.5" fill="#8a7a63">1135 亩 → 5480 亩，长效管护留住绿色</text>
+    <animate attributeName="opacity" to="1" dur="0.35s" fill="freeze" begin="w4-m4.click;w4-b4.click"/>
+    <animate attributeName="opacity" to="0" dur="0.35s" fill="freeze" begin="w4-m1.click;w4-b1.click;w4-m2.click;w4-b2.click;w4-m3.click;w4-b3.click"/>
+  </g>
+  <!-- 底部切换按钮 -->
+  <g id="w4-b1" style="cursor:pointer;" pointer-events="all"><rect x="10" y="530" width="116" height="34" rx="17" fill="#6f9c53"/><text x="68" y="552" text-anchor="middle" font-size="13" fill="#fdfaf2">① 工程固沙</text></g>
+  <g id="w4-b2" style="cursor:pointer;" pointer-events="all"><rect x="134" y="530" width="116" height="34" rx="17" fill="#fbf6ea" stroke="#b5c9a0" stroke-width="1.5"/><text x="192" y="552" text-anchor="middle" font-size="13" fill="#5c5240">② 蒙甘联防</text></g>
+  <g id="w4-b3" style="cursor:pointer;" pointer-events="all"><rect x="258" y="530" width="116" height="34" rx="17" fill="#fbf6ea" stroke="#b5c9a0" stroke-width="1.5"/><text x="316" y="552" text-anchor="middle" font-size="13" fill="#5c5240">③ 肉苁蓉</text></g>
+  <g id="w4-b4" style="cursor:pointer;" pointer-events="all"><rect x="382" y="530" width="116" height="34" rx="17" fill="#fbf6ea" stroke="#b5c9a0" stroke-width="1.5"/><text x="440" y="552" text-anchor="middle" font-size="13" fill="#5c5240">④ 城镇管护</text></g>
+</svg>
+</section>
+
+<!-- ===== SVG5 · 458万亩收束（静态） ===== -->
+<section style="margin:6px 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 270" style="display:block;width:100%;height:auto;">
+  <rect width="500" height="270" rx="12" fill="#f6efdd" stroke="#e5dcc5"/>
+  <circle cx="110" cy="72" r="26" fill="#f0cf8e" opacity="0.95"/>
+  <path d="M0,182 Q120,148 250,172 Q380,196 500,164 L500,270 L0,270 Z" fill="#e4cb92"/>
+  <path d="M0,212 Q140,186 280,204 Q400,220 500,202 L500,270 L0,270 Z" fill="#dcbd82"/>
+  <path d="M0,182 Q120,148 250,172 Q380,196 500,164 L500,196 Q260,226 0,204 Z" fill="#8fb573" opacity="0.85"/>
+  <path d="M0,206 Q140,182 280,198 Q400,214 500,198 L500,214 Q250,238 0,220 Z" fill="#6f9c53" opacity="0.9"/>
+  <g stroke="#4e7a3a" stroke-width="2" stroke-linecap="round"><line x1="96" y1="200" x2="96" y2="190"/><line x1="150" y1="206" x2="150" y2="196"/><line x1="210" y1="210" x2="210" y2="200"/><line x1="330" y1="214" x2="330" y2="204"/><line x1="410" y1="212" x2="410" y2="203"/></g>
+  <g fill="#6f9c53"><ellipse cx="96" cy="186" rx="7" ry="5"/><ellipse cx="150" cy="192" rx="7" ry="5"/><ellipse cx="210" cy="196" rx="7" ry="5"/><ellipse cx="330" cy="200" rx="7" ry="5"/><ellipse cx="410" cy="199" rx="7" ry="5"/></g>
+  <text x="345" y="118" text-anchor="middle" font-size="58" font-weight="700" fill="#4e7a3a">458</text>
+  <text x="424" y="118" font-size="19" fill="#4e7a3a">万亩</text>
+  <text x="345" y="144" text-anchor="middle" font-size="13.5" fill="#5c5240">五年累计完成生态建设</text>
+  <text x="345" y="164" text-anchor="middle" font-size="11" fill="#8a7a63">人工造林 · 工程固沙 · 人工种草</text>
+</svg>
+</section>
+
+<!-- ===== 结尾文字 ===== -->
+<section style="margin:8px 0 0;padding:0 20px;">
+  <p style="font-size:13px;line-height:1.9;color:#5c5240;margin:0;text-align:center;font-style:italic;">一张张草方格锁住黄沙，一株株沙生植物扎根生长——<br>绿色，正成为阿拉善右旗高质量发展最鲜明的底色。</p>
+  <p style="font-size:12px;line-height:1.8;color:#a2917a;margin:12px 0 0;text-align:center;">来源：《答卷·奋进五年丨五载绘绿沙海间》<br>点击文末"阅读原文"，查看完整报道</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>开篇 · 答卷·奋进五年</title>
+<meta property="og:title" content="开篇 · 答卷·奋进五年" />
+<meta property="og:description" content="八笔落纸，共答一卷——阿拉善右旗融媒体中心奋进五年系列专题" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    background: #efe7d5; overflow: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  #app {
+    position: fixed; inset: 0; margin: 0 auto; max-width: 560px;
+    background: #faf6ec; overflow: hidden; cursor: pointer;
+    user-select: none; -webkit-user-select: none;
+  }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 1.2s ease; }
+  body[data-scene="2"] .bg { opacity: .38; }
+  body[data-scene="3"] .bg { opacity: .3; }
+  .drift1 { animation: drift 15s ease-in-out infinite alternate; }
+  .drift2 { animation: drift 19s ease-in-out infinite alternate-reverse; }
+  @keyframes drift { from { transform: translateX(-9px); } to { transform: translateX(11px); } }
+  .grain { position: absolute; inset: 0; pointer-events: none; }
+
+  .scene { position: absolute; inset: 0; display: none; }
+  .scene.on { display: block; }
+  .sbody {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    justify-content: center; padding: 0 36px;
+  }
+
+  /* ---------- 幕一：沙海序幕 ---------- */
+  .line {
+    font-size: 16.5px; line-height: 2.1; color: #55483a; letter-spacing: 2px;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .9s ease, transform .9s ease;
+  }
+  .line.on { opacity: 1; transform: none; }
+  .line strong { color: #8a6320; font-weight: 600; }
+  .gl { stroke-dasharray: 640; stroke-dashoffset: 640; }
+  body[data-scene="1"] .gl { transition: stroke-dashoffset 3.4s ease .5s; stroke-dashoffset: 0; }
+  .shrub { opacity: 0; transition: opacity 1s ease; }
+  body[data-scene="1"] .shrub { opacity: 1; }
+  body[data-scene="1"] .shrub.s1 { transition-delay: 1.1s; }
+  body[data-scene="1"] .shrub.s2 { transition-delay: 1.8s; }
+  body[data-scene="1"] .shrub.s3 { transition-delay: 2.5s; }
+  body[data-scene="1"] .shrub.s4 { transition-delay: 3.2s; }
+  .hint {
+    position: absolute; left: 0; right: 0; bottom: 44px; text-align: center;
+    font-size: 12px; color: #b3a48e; letter-spacing: 3px;
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: .3; } 50% { opacity: .95; } }
+
+  /* ---------- 幕二：题名盖印 ---------- */
+  .scene2 .sbody { align-items: center; text-align: center; }
+  .big {
+    display: inline-block; font-family: 'Ma Shan Zheng', cursive;
+    font-size: 112px; line-height: 1.12; color: #46392c;
+    opacity: 0; transform: scale(1.28);
+  }
+  .scene2.on .big { animation: ink 1s cubic-bezier(.2,.8,.3,1) forwards; }
+  .scene2.on .big.b2 { animation-delay: .38s; }
+  @keyframes ink { to { opacity: 1; transform: none; } }
+  .dot { color: #c05a44; font-size: 30px; vertical-align: 14px; margin: 0 4px; opacity: 0; }
+  .scene2.on .dot { animation: ink .7s ease .85s forwards; }
+  .sub {
+    font-size: 25px; letter-spacing: 15px; text-indent: 15px; color: #6e5a3e;
+    margin-top: 16px; opacity: 0; transition: opacity 1s ease 1.05s;
+  }
+  .scene2.on .sub { opacity: 1; }
+  .rule { width: 150px; height: 3px; margin: 20px auto 0; border-radius: 2px; background: #c05a44; opacity: 0; transition: opacity 1s ease 1.25s; }
+  .scene2.on .rule { opacity: .45; }
+  .by { font-size: 12.5px; color: #a2917a; letter-spacing: 4px; margin-top: 34px; opacity: 0; transition: opacity 1s ease 2.1s; }
+  .scene2.on .by { opacity: 1; }
+  .seal {
+    position: absolute; right: 70px; top: 26%;
+    width: 60px; padding: 11px 0 9px; border-radius: 7px;
+    background: #b8433a; color: #fdf6ea; text-align: center;
+    font-family: 'Ma Shan Zheng', cursive; font-size: 22px; line-height: 1.42; letter-spacing: 2px;
+    opacity: 0; transform: scale(1.7) rotate(9deg);
+    box-shadow: 0 3px 14px rgba(120,30,20,.25);
+  }
+  .scene2.on .seal { animation: stamp .55s cubic-bezier(.3,1.4,.5,1) 1.55s forwards; }
+  @keyframes stamp { to { opacity: .92; transform: scale(1) rotate(4deg); } }
+
+  /* ---------- 幕三：八笔答卷 ---------- */
+  .scene3 .sbody { justify-content: flex-start; padding-top: 11vh; }
+  .s3-kicker { font-family: 'Ma Shan Zheng', cursive; font-size: 30px; color: #46392c; letter-spacing: 6px; opacity: 0; transform: translateY(12px); transition: opacity .8s ease, transform .8s ease; }
+  .scene3.on .s3-kicker { opacity: 1; transform: none; }
+  .s3-sub { font-size: 12px; color: #a2917a; letter-spacing: 3px; margin: 8px 0 22px; opacity: 0; transition: opacity .8s ease .3s; }
+  .scene3.on .s3-sub { opacity: 1; }
+  .chip {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px; margin-bottom: 10px;
+    background: rgba(255,252,244,.82); border: 1px solid rgba(190,172,138,.4); border-radius: 12px;
+    opacity: 0; transform: translateX(-18px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .scene3.on .chip { opacity: 1; transform: none; }
+  .scene3.on .chip:nth-child(3) { transition-delay: .55s; }
+  .scene3.on .chip:nth-child(4) { transition-delay: .8s; }
+  .scene3.on .chip:nth-child(5) { transition-delay: 1.05s; }
+  .scene3.on .chip:nth-child(6) { transition-delay: 1.3s; }
+  .scene3.on .chip:nth-child(7) { transition-delay: 1.55s; }
+  .scene3.on .chip:nth-child(8) { transition-delay: 1.8s; }
+  .scene3.on .chip:nth-child(9) { transition-delay: 2.05s; }
+  .scene3.on .chip:nth-child(10) { transition-delay: 2.3s; }
+  .chip .dotc { flex: 0 0 14px; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 1px 4px rgba(90,70,30,.2); }
+  .chip .nm { font-family: 'Ma Shan Zheng', cursive; font-size: 19px; letter-spacing: 2px; white-space: nowrap; }
+  .chip .tp { flex: 1; font-size: 12.5px; color: #857663; letter-spacing: 1px; text-align: right; }
+  .s3-end {
+    margin-top: 18px; padding: 13px 16px; text-align: center;
+    border: 1.5px dashed #b8433a; border-radius: 12px; background: rgba(184,67,58,.05);
+    font-size: 13.5px; line-height: 1.9; color: #8a4530; letter-spacing: 2px;
+    opacity: 0; transform: translateY(12px); transition: opacity .8s ease 2.9s, transform .8s ease 2.9s;
+  }
+  .scene3.on .s3-end { opacity: 1; transform: none; }
+  .s3-end b { font-weight: 700; }
+  .replay {
+    position: absolute; bottom: 16px; left: 18px;
+    border: 1px solid #d8cbb2; background: rgba(250,246,236,.75); color: #a2917a;
+    font-size: 12px; letter-spacing: 2px; padding: 6px 14px; border-radius: 999px;
+    cursor: pointer; font-family: inherit; display: none;
+  }
+  .replay.show { display: block; }
+
+  .skip {
+    position: absolute; top: 18px; right: 16px; z-index: 5;
+    border: 1px solid #d8cbb2; background: rgba(250,246,236,.7);
+    color: #a2917a; font-size: 12px; letter-spacing: 2px;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; font-family: inherit;
+  }
+  .music {
+    position: absolute; bottom: 14px; right: 16px; z-index: 5;
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid #d8cbb2; background: rgba(250,246,236,.7);
+    color: #a2917a; font-size: 16px; cursor: pointer; font-family: inherit;
+    display: none; align-items: center; justify-content: center;
+  }
+  .music.show { display: flex; }
+  .music.off { color: #cfc4b0; animation: none; }
+  .music:not(.off) { animation: blink 2s ease-in-out infinite; }
+  .progress { position: absolute; top: 26px; left: 18px; display: flex; gap: 6px; z-index: 5; }
+  .progress i { width: 7px; height: 7px; border-radius: 50%; background: #ddd2ba; transition: background .5s; }
+  .progress i.on { background: #b8433a; }
+</style>
+</head>
+<body data-scene="1">
+<div id="app">
+
+  <!-- 背景水彩沙丘 -->
+  <svg class="bg" viewBox="0 0 500 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="wcA" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="4" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="22"/>
+        <feGaussianBlur stdDeviation="0.5"/>
+      </filter>
+      <filter id="wcB" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="4" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="26"/>
+        <feGaussianBlur stdDeviation="0.6"/>
+      </filter>
+      <filter id="wcC" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="19" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="16"/>
+      </filter>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.38  0 0 0 0 0.30  0 0 0 0.06 0"/>
+      </filter>
+    </defs>
+    <rect width="500" height="1080" fill="#faf6ec"/>
+    <g filter="url(#wcB)" class="drift1">
+      <circle cx="404" cy="176" r="30" fill="#f0cf8e" opacity="0.8"/>
+      <circle cx="404" cy="176" r="42" fill="#f0cf8e" opacity="0.25"/>
+    </g>
+    <g filter="url(#wcA)" class="drift2">
+      <path d="M-20,340 Q90,270 200,318 Q330,372 520,300 L520,470 L-20,470 Z" fill="#e8c98e" opacity="0.75"/>
+      <path d="M-20,392 Q120,340 260,382 Q390,420 520,368 L520,520 L-20,520 Z" fill="#d9a860" opacity="0.6"/>
+    </g>
+    <g filter="url(#wcB)" class="drift1">
+      <path d="M-20,560 Q140,470 300,545 Q420,600 520,540 L520,760 L-20,760 Z" fill="#e3bd82" opacity="0.8"/>
+      <path d="M-20,680 Q120,610 280,668 Q400,708 520,660 L520,830 L-20,830 Z" fill="#cf984f" opacity="0.62"/>
+    </g>
+    <path class="gl" d="M-10,610 Q120,540 268,610 Q400,672 510,618" fill="none" stroke="#6f9c53" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+    <g class="shrub s1" fill="#4e7a3a">
+      <circle cx="86" cy="596" r="4.5"/><circle cx="98" cy="590" r="3.2"/><circle cx="108" cy="598" r="2.6"/>
+    </g>
+    <g class="shrub s2" fill="#5d8a44">
+      <circle cx="212" cy="600" r="4"/><circle cx="224" cy="592" r="3"/><circle cx="232" cy="601" r="2.4"/>
+    </g>
+    <g class="shrub s3" fill="#4e7a3a">
+      <circle cx="352" cy="646" r="4.5"/><circle cx="364" cy="638" r="3.4"/><circle cx="374" cy="648" r="2.6"/>
+    </g>
+    <g class="shrub s4" fill="#5d8a44">
+      <circle cx="446" cy="626" r="4"/><circle cx="456" cy="620" r="2.8"/>
+    </g>
+    <g filter="url(#wcC)">
+      <path d="M60,240 Q90,232 120,240" fill="none" stroke="#c9b48a" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      <path d="M150,206 Q176,199 202,206" fill="none" stroke="#c9b48a" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+    </g>
+  </svg>
+  <svg class="grain" width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+
+  <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <!-- 幕一：沙海序幕 -->
+  <div class="scene scene1 on">
+    <div class="sbody">
+      <p class="line">沙海无垠，长风万里。</p>
+      <p class="line">五年时光，落在阿拉善右旗的大地上。</p>
+      <p class="line">一抹<strong>绿</strong>、一条<strong>路</strong>、一峰<strong>驼</strong>、一块<strong>碱</strong>、</p>
+      <p class="line">一间<strong>教室</strong>、一张<strong>处方</strong>、一栋<strong>新楼</strong>、一座<strong>界碑</strong>，</p>
+      <p class="line">八笔落纸，共答一卷。</p>
+    </div>
+    <p class="hint">轻触屏幕，继续</p>
+  </div>
+
+  <!-- 幕二：题名盖印 -->
+  <div class="scene scene2">
+    <div class="sbody">
+      <div><span class="big b1">答</span><span class="dot">·</span><span class="big b2">卷</span></div>
+      <div class="sub">奋进五年</div>
+      <div class="rule"></div>
+      <p class="by">阿拉善右旗融媒体中心 出品</p>
+    </div>
+    <div class="seal">答<br>卷<br>五<br>年</div>
+  </div>
+
+  <!-- 幕三：八笔答卷 -->
+  <div class="scene scene3">
+    <div class="sbody">
+      <div class="s3-kicker">八笔答卷</div>
+      <div class="s3-sub">奋进五年系列专题 · 八个篇章</div>
+      <div class="chip"><span class="dotc" style="background:#6f9c53"></span><span class="nm" style="color:#3c5a2c">生态治沙</span><span class="tp">五载绘绿沙海间</span></div>
+      <div class="chip"><span class="dotc" style="background:#c98f2e"></span><span class="nm" style="color:#7a5515">文旅兴旗</span><span class="tp">申遗成功文旅兴</span></div>
+      <div class="chip"><span class="dotc" style="background:#b57a45"></span><span class="nm" style="color:#5e3c1e">驼业富民</span><span class="tp">五年深耕驼业富</span></div>
+      <div class="chip"><span class="dotc" style="background:#5f7d93"></span><span class="nm" style="color:#374e60">天然碱业</span><span class="tp">砥砺五载筑碱基</span></div>
+      <div class="chip"><span class="dotc" style="background:#c65a40"></span><span class="nm" style="color:#6e3520">教育体育</span><span class="tp">五载同心兴教体</span></div>
+      <div class="chip"><span class="dotc" style="background:#3f8a80"></span><span class="nm" style="color:#245a52">医疗卫生</span><span class="tp">五年实干筑健康</span></div>
+      <div class="chip"><span class="dotc" style="background:#9a5a82"></span><span class="nm" style="color:#5e3452">住建宜居</span><span class="tp">旧貌新颜绘家园</span></div>
+      <div class="chip"><span class="dotc" style="background:#4a6a9e"></span><span class="nm" style="color:#2c4264">守边固防</span><span class="tp">同心筑守北疆线</span></div>
+      <div class="s3-end">完整答卷，尽在八个篇章<br><b>点击文末「阅读原文」翻阅</b></div>
+    </div>
+    <button class="replay" type="button">再看一遍</button>
+  </div>
+
+  <button class="skip" type="button">跳过片头</button>
+  <button class="music" type="button" aria-label="音乐开关">&#9834;</button>
+  <audio id="bgm" src="audio/intro.mp3" loop preload="auto"></audio>
+</div>
+
+<script>
+(function () {
+  const app = document.getElementById('app');
+  const scenes = [document.querySelector('.scene1'), document.querySelector('.scene2'), document.querySelector('.scene3')];
+  const dots = document.querySelectorAll('.progress i');
+  const lines = Array.from(document.querySelectorAll('.scene1 .line'));
+  const skip = document.querySelector('.skip');
+  const replay = document.querySelector('.replay');
+  const musicBtn = document.querySelector('.music');
+  const bgm = document.getElementById('bgm');
+  let scene = 1, line = 0, timer = null, ended = false;
+
+  function setScene(n) {
+    scene = n;
+    document.body.dataset.scene = n;
+    scenes.forEach((s, i) => s.classList.toggle('on', i + 1 === n));
+    dots.forEach((d, i) => d.classList.toggle('on', i + 1 <= n));
+    clearTimeout(timer);
+    if (n === 1) {
+      lines.forEach(l => l.classList.remove('on'));
+      line = 0;
+      timer = setTimeout(next, 1200);
+    } else if (n === 2) {
+      timer = setTimeout(next, 5200);
+    } else {
+      ended = true;
+      replay.classList.add('show');
+      skip.style.display = 'none';
+      if (bgm && !bgm.paused) bgm.pause();
+    }
+  }
+  function next() {
+    if (ended) return;
+    if (scene === 1) {
+      if (line < lines.length) {
+        lines[line].classList.add('on'); line++;
+        timer = setTimeout(next, line === lines.length ? 2400 : 2700);
+      } else setScene(2);
+    } else if (scene === 2) setScene(3);
+  }
+  function enter() {
+    if (bgm) bgm.play().catch(function () {});
+  }
+  app.addEventListener('click', function (e) {
+    if (e.target.closest('.skip') || e.target.closest('.replay') || e.target.closest('.music')) return;
+    enter();
+    if (!ended) next();
+  });
+  skip.addEventListener('click', function (e) { e.stopPropagation(); setScene(3); });
+  replay.addEventListener('click', function (e) {
+    e.stopPropagation();
+    ended = false; skip.style.display = ''; replay.classList.remove('show');
+    setScene(1);
+  });
+  musicBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!bgm) return;
+    if (bgm.paused) { bgm.play().catch(function () {}); musicBtn.classList.remove('off'); }
+    else { bgm.pause(); musicBtn.classList.add('off'); }
+  });
+  if (bgm) {
+    bgm.addEventListener('canplay', function () { musicBtn.classList.add('show'); });
+    bgm.addEventListener('error', function () { musicBtn.classList.remove('show'); });
+  }
+  /* 幕一自动起播 */
+  timer = setTimeout(next, 1400);
+})();
+</script>
+</body>
+</html>

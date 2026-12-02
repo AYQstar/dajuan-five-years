@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="lWDxVYZrkm8jus9PbL45vw">
+<head data-page-node-id="Y2ApABVaMFY84lcSMA3PE8">
+<meta charset="UTF-8" data-page-node-id="ebwNXVMiEh30HbJCTQ3n9H">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" data-page-node-id="NuxnmYvtIPf42Sfg2jbMEH">
+<title>答卷·奋进五年 | 阿拉善右旗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-page-node-id="HnVSwHTPCHvAQXAfoCXQWs">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" data-page-node-id="vp2EEUeNea9sYLDgymUpw7">
+<style>
+  :root {
+    --pw: 1vw;
+    --ph: 1vh;
+    --paper: #f7f1e3;
+    --ink: #2f2618;
+    --red: #a63a26;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background: var(--paper);
+    font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .kai { font-family: 'Ma Shan Zheng', 'STKaiti', 'KaiTi', 'BiauKai', serif; }
+
+  /* ============ 横向长卷 ============ */
+  #scroller { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
+  #track { display: flex; flex-direction: row; height: 100%; position: relative; will-change: transform; }
+  #scroller.fix {
+    position: absolute; top: 0; left: 100%;
+    width: var(--sw); height: var(--sh);
+    transform: rotate(90deg); transform-origin: 0 0;
+  }
+  .panel {
+    flex: 0 0 calc(var(--pw) * 100);
+    width: calc(var(--pw) * 100);
+    height: calc(var(--ph) * 100);
+    position: relative; overflow: hidden;
+    background: var(--paper);
+  }
+
+  /* 纸纹 */
+  #grain {
+    position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .72 0 0 0 0 .65 0 0 0 0 .52 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============ 漫画分镜：水彩画背景（四周渐隐到纸色，屏间无缝衔接） ============ */
+  .bg { position: absolute; inset: 0; }
+  .bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* 纸色晕影：四周渐隐 → 相邻屏接缝全是米白纸色，割裂感最低 */
+  .bg::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 95% 92% at 50% 50%, rgba(247,241,227,0) 52%, rgba(247,241,227,.45) 74%, rgba(247,241,227,.85) 88%, #f7f1e3 100%),
+      linear-gradient(90deg, rgba(247,241,227,.35), rgba(247,241,227,0) 12%, rgba(247,241,227,0) 88%, rgba(247,241,227,.35));
+  }
+  .bg.art::after {
+    background:
+      radial-gradient(ellipse 95% 92% at 50% 50%, rgba(247,241,227,.05) 50%, rgba(247,241,227,.5) 74%, rgba(247,241,227,.9) 88%, #f7f1e3 100%);
+  }
+  /* 顶部沙丘剪影：贯通全卷的“地平线”（水彩底上轻染） */
+  .dune-top { position: absolute; top: -1px; left: 0; width: 100%; height: calc(var(--ph) * 10); pointer-events: none; opacity: .32; }
+  /* 底部沙地剪影 */
+  .dune-bot { position: absolute; bottom: -1px; left: 0; width: 100%; height: calc(var(--ph) * 8); pointer-events: none; opacity: .28; }
+
+  /* ============ 漫画元素 ============ */
+  /* 1) 漫画标题牌：白底粗黑边 + 硬阴影 */
+  .plate {
+    position: absolute; z-index: 5;
+    background: #fffdf6; border: 3px solid #2f2618; border-radius: 10px;
+    padding: calc(var(--ph) * 1) calc(var(--pw) * 1.6) calc(var(--ph) * 1.2);
+    box-shadow: 5px 6px 0 rgba(47,38,24,.24);
+    transform: rotate(-1.2deg);
+  }
+  .plate .p-tag {
+    position: absolute; top: calc(var(--ph) * -2.2); left: 8%;
+    background: var(--red); color: #fdf6ea; border-radius: 999px;
+    font-size: clamp(11px, calc(var(--ph) * 1.9), 16px); letter-spacing: .18em;
+    padding: calc(var(--ph) * .5) calc(var(--pw) * 1); transform: rotate(-2.5deg);
+    box-shadow: 2px 3px 0 rgba(47,38,24,.25);
+  }
+  .plate .p-name { font-size: clamp(34px, calc(var(--ph) * 6.4), 62px); line-height: 1.12; color: #33291a; letter-spacing: .06em; }
+  .plate .p-sub { margin-top: calc(var(--ph) * .4); font-size: clamp(11px, calc(var(--ph) * 1.8), 15px); letter-spacing: .3em; color: var(--c); font-weight: 700; }
+
+  /* 2) 对话气泡（考题）：奶黄底 + 尾巴 */
+  .bubble {
+    position: absolute; z-index: 5;
+    background: #fff3cf; border: 2.5px solid #2f2618; border-radius: 20px;
+    padding: calc(var(--ph) * 1.1) calc(var(--pw) * 1.5);
+    box-shadow: 4px 5px 0 rgba(47,38,24,.2);
+    max-width: calc(var(--pw) * 40);
+  }
+  .bubble::after {
+    content: ''; position: absolute; bottom: calc(var(--ph) * -1.9); left: 14%;
+    width: calc(var(--ph) * 2.6); height: calc(var(--ph) * 2.6);
+    background: #fff3cf; border-right: 2.5px solid #2f2618; border-bottom: 2.5px solid #2f2618;
+    transform: rotate(55deg) skewX(18deg);
+  }
+  .bubble .b-tag { display: inline-block; background: #2f2618; color: #ffe9a8; font-size: clamp(10px, calc(var(--ph) * 1.7), 14px); letter-spacing: .25em; padding: .1em .6em .12em .85em; border-radius: 4px; margin-bottom: calc(var(--ph) * .5); }
+  .bubble .b-t { font-size: clamp(15px, calc(var(--ph) * 2.5), 24px); color: #42341f; line-height: 1.5; }
+
+  /* 3) 引语气泡（白底，尾巴指人） */
+  .say {
+    position: absolute; z-index: 6;
+    background: #fffdf6; border: 2.5px solid #2f2618; border-radius: 16px;
+    padding: calc(var(--ph) * .9) calc(var(--pw) * 1.2);
+    box-shadow: 4px 5px 0 rgba(47,38,24,.2);
+    max-width: calc(var(--pw) * 26);
+  }
+  .say::after {
+    content: ''; position: absolute; bottom: calc(var(--ph) * -1.6); right: 12%;
+    width: calc(var(--ph) * 2); height: calc(var(--ph) * 2);
+    background: #fffdf6; border-right: 2.5px solid #2f2618; border-bottom: 2.5px solid #2f2618;
+    transform: rotate(55deg) skewX(18deg);
+  }
+  .say .s-t { font-size: clamp(12px, calc(var(--ph) * 2), 18px); color: #4a3a22; line-height: 1.6; }
+  .say .s-by { margin-top: calc(var(--ph) * .5); font-size: clamp(10px, calc(var(--ph) * 1.6), 13px); color: var(--c); font-weight: 700; text-align: right; }
+
+  /* 4) 便签纸（作答/落笔） */
+  .sticky {
+    position: absolute; z-index: 5;
+    background: #ffe9a0; border-radius: 2px;
+    padding: calc(var(--ph) * 1.3) calc(var(--pw) * 1.4) calc(var(--ph) * 1.4);
+    box-shadow: 0 5px 16px rgba(60,40,10,.28);
+    transform: rotate(-1.6deg);
+    max-width: calc(var(--pw) * 38);
+  }
+  .sticky::before {
+    content: ''; position: absolute; top: calc(var(--ph) * -1.2); left: 50%; transform: translateX(-50%) rotate(-2deg);
+    width: 34%; height: calc(var(--ph) * 2.4);
+    background: rgba(214,186,120,.65); box-shadow: 0 1px 3px rgba(90,60,20,.2);
+  }
+  .sticky .s-tag { font-size: clamp(10px, calc(var(--ph) * 1.6), 13px); letter-spacing: .3em; color: #a06a1e; font-weight: 700; margin-bottom: calc(var(--ph) * .5); }
+  .sticky .s-t { font-size: clamp(14px, calc(var(--ph) * 2.3), 21px); color: #6b4a12; line-height: 1.62; }
+  /* 金句形式：印章落款卡——米白卡 + 朱红左线 + 右上「答」印 */
+  .sticky.q {
+    background: #fffdf6;
+    border-left: 4px solid var(--red);
+    padding: calc(var(--ph) * 1.5) calc(var(--pw) * 1.7);
+  }
+  .sticky.q::before { display: none; }
+  .sticky.q .seal {
+    position: absolute; top: 50%; right: calc(var(--pw) * 1.2); transform: translateY(-50%);
+    width: calc(var(--ph) * 3.6); height: calc(var(--ph) * 3.6);
+    background: var(--red); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 3px rgba(90,30,10,.3);
+  }
+  .sticky.q .seal span { color: #fffdf6; font-size: calc(var(--ph) * 1.95); line-height: 1; letter-spacing: 0; }
+  .sticky.q .s-t { text-align: left; padding-right: calc(var(--ph) * 4.4); color: #4d3d24; text-wrap: balance; }
+  .sticky.q .s-t .nw { white-space: nowrap; }
+
+  /* 5) 手写数字贴纸：撕纸条（大幅） */
+  .numtag {
+    position: absolute; z-index: 5;
+    background: #fffdf6; padding: calc(var(--ph) * .9) calc(var(--pw) * 2.3) calc(var(--ph) * 1);
+    box-shadow: 4px 5px 0 rgba(47,38,24,.18);
+    clip-path: polygon(0 8%, 3% 0, 96% 3%, 100% 12%, 99% 88%, 94% 100%, 5% 97%, 0 90%);
+    max-width: calc(var(--pw) * 21);
+  }
+  .numtag .n { font-size: clamp(28px, calc(var(--ph) * 5.4), 50px); font-weight: 700; color: var(--dk, #46392c); line-height: 1.02; white-space: nowrap; }
+  .numtag .n i { font-style: normal; font-size: .4em; margin-left: .14em; opacity: .85; }
+  .numtag .l { font-size: clamp(10px, calc(var(--ph) * 1.7), 15px); color: #857663; margin-top: calc(var(--ph) * .35); letter-spacing: .04em; }
+  .numtag.m1 { transform: rotate(-2deg); }
+  .numtag.m2 { transform: rotate(1.6deg); }
+  .numtag.m3 { transform: rotate(-1deg); }
+
+  /* 6) 大幅照片卡：截图式宽羽化——中心 72% 全实心，外圈 ~10% 平滑晕进纸底，主体完整 */
+  .photo-card {
+    position: absolute; z-index: 6;
+    width: calc(var(--pw) * 34); height: calc(var(--ph) * 47);
+    filter: saturate(1.05);
+  }
+  /* 缩小版：用于背景主体竖立站满、横向避不开的屏，缩卡贴右下空景 */
+  .photo-card.sm {
+    width: calc(var(--pw) * 25); height: calc(var(--ph) * 35);
+  }
+  /* 半尺寸：默认照片卡的一半 */
+  .photo-card.xs {
+    width: calc(var(--pw) * 17); height: calc(var(--ph) * 23.5);
+  }
+  .photo-card.xs .cap {
+    font-size: clamp(9px, calc(var(--ph) * 1.4), 12px);
+    background: rgba(252, 246, 230, .78); border-radius: 3px;
+    padding: 1.5px 7px; bottom: 3%;
+  }
+  /* 图注衬底：照片下部偏深时保证图注可读 */
+  .photo-card.cap-bg .cap {
+    background: rgba(252, 246, 230, .8); border-radius: 3px;
+    padding: 2px 12px; bottom: 3%;
+  }
+  .photo-card img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    -webkit-mask-image: url('img/feather-a.png'); -webkit-mask-size: 100% 100%;
+    mask-image: url('img/feather-a.png'); mask-size: 100% 100%; mask-mode: alpha;
+  }
+  .photo-card.v2 img {
+    -webkit-mask-image: url('img/feather-b.png'); mask-image: url('img/feather-b.png');
+  }
+  .photo-card .cap {
+    position: absolute; bottom: 5%; left: 8%; right: 8%;
+    text-align: center; font-size: clamp(12px, calc(var(--ph) * 2.1), 18px);
+    color: #4a3a24; letter-spacing: .12em; text-shadow: 0 1px 0 rgba(255,251,240,.8);
+  }
+  .photo-card .cap::after {
+    content: ''; display: block; margin: 2% auto 0; width: 46%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(90,70,40,.45), transparent);
+    border-radius: 2px;
+  }
+  .photo-card.v2 { --rot: 2.2deg; }
+  .photo-card.v3 { --rot: -3.4deg; }
+
+  /* 单独指定：某张照片以便签卡呈现并置顶层（如生态治沙·插沙） */
+  .photo-card.as-note {
+    background: #fffdf6; padding: calc(var(--ph) * 1.1) calc(var(--ph) * 1.1) 0;
+    box-shadow: 0 6px 16px rgba(47,38,24,.26), 0 2px 4px rgba(47,38,24,.16);
+    display: flex; flex-direction: column;
+    z-index: 30;
+  }
+  .photo-card.as-note::before {
+    content: ''; position: absolute; z-index: 2;
+    top: calc(var(--ph) * -1.1); left: 50%;
+    width: 30%; height: calc(var(--ph) * 2.4);
+    transform: translateX(-50%) rotate(-2.5deg);
+    background: linear-gradient(180deg, rgba(222,206,160,.92), rgba(210,192,142,.78));
+    box-shadow: 0 1px 3px rgba(47,38,24,.18);
+  }
+  .photo-card.as-note img {
+    -webkit-mask-image: none; mask-image: none;
+    flex: 1; min-height: 0;
+  }
+  .photo-card.as-note .cap {
+    position: static; padding: calc(var(--ph) * .9) 3% calc(var(--ph) * 1.2);
+  }
+  .photo-card.as-note .cap::after { margin-top: 1%; }
+
+  /* 续篇小标牌 */
+  .plate-mini {
+    position: absolute; z-index: 5;
+    background: #fffdf6; border: 2.5px solid #2f2618; border-radius: 8px;
+    padding: calc(var(--ph) * .7) calc(var(--pw) * 1.2);
+    box-shadow: 4px 5px 0 rgba(47,38,24,.22);
+    transform: rotate(-1deg);
+    font-size: clamp(15px, calc(var(--ph) * 2.8), 26px); color: #33291a; letter-spacing: .08em;
+  }
+  .plate-mini b { color: var(--red); font-weight: 900; font-size: 1.16em; margin-right: .45em; -webkit-text-stroke: .4px var(--red); }
+
+  /* 6) 便签照片卡：白纸卡衬底 + 胶带 + 照片完整呈现，主体 100% 可见 */
+  .polaroid {
+    position: absolute; z-index: 6;
+    background: #fffdf6;
+    padding: calc(var(--ph) * .9);
+    box-shadow: 0 5px 12px rgba(47,38,24,.20), 0 1px 3px rgba(47,38,24,.14);
+    display: flex; flex-direction: column;
+    filter: saturate(1.04);
+  }
+  .polaroid::before {
+    content: ''; position: absolute; z-index: 2;
+    top: calc(var(--ph) * -1.1); left: 50%;
+    width: 30%; height: calc(var(--ph) * 2.4);
+    transform: translateX(-50%) rotate(-2.5deg);
+    background: linear-gradient(180deg, rgba(222,206,160,.92), rgba(210,192,142,.78));
+    box-shadow: 0 1px 3px rgba(47,38,24,.18);
+  }
+  .polaroid img { width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; }
+  .polaroid .cap {
+    position: static; padding: calc(var(--ph) * .8) 2% 0;
+    text-align: center; font-size: clamp(10px, calc(var(--ph) * 1.7), 14px);
+    color: #4a3a24; letter-spacing: .1em;
+  }
+  .pol-a { width: calc(var(--pw) * 19); height: calc(var(--ph) * 27); transform: rotate(-3.2deg); }
+  .pol-b { width: calc(var(--pw) * 19); height: calc(var(--ph) * 27); transform: rotate(2.6deg); }
+
+  /* 7) 章号印章 */
+  .seal-sq {
+    position: absolute; z-index: 6;
+    writing-mode: vertical-rl;
+    background: var(--red); color: #fffaf0;
+    font-size: clamp(18px, calc(var(--ph) * 3.2), 28px); font-weight: 900;
+    padding: calc(var(--ph) * 1.35) calc(var(--pw) * .62); letter-spacing: .16em; line-height: 1.1;
+    border-radius: 5px; transform: rotate(2deg);
+    box-shadow: 0 3px 11px rgba(140,40,25,.42), inset 0 0 0 2px rgba(253,246,234,.5);
+  }
+
+  /* 手绘箭头 */
+  .arrow { position: absolute; z-index: 5; opacity: .8; pointer-events: none; }
+
+  /* ============ 漫画过场页 ============ */
+  .trans { background: var(--paper); }
+  .trans::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 42% at 78% 18%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%),
+      radial-gradient(ellipse 52% 40% at 16% 84%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%);
+  }
+  .trans-in {
+    position: absolute; left: calc(var(--pw) * 7); top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: flex-start;
+    max-width: calc(var(--pw) * 52);
+  }
+  .trans-g { font-size: clamp(13px, calc(var(--ph) * 2.4), 21px); letter-spacing: .4em; color: var(--c); font-weight: 700; }
+  .trans-line { width: calc(var(--pw) * 20); height: 2px; margin: calc(var(--ph) * 2.2) 0; background: linear-gradient(90deg, var(--c), transparent); }
+  .trans-t { font-size: clamp(30px, calc(var(--ph) * 6.4), 56px); color: #4d3d24; letter-spacing: .1em; }
+  .trans-p { margin-top: calc(var(--ph) * 2.6); max-width: calc(var(--pw) * 48); font-size: clamp(12px, calc(var(--ph) * 2.1), 18px); color: #6b5c46; line-height: 1.9; text-align: left; }
+  /* 卷号朱红小印 */
+  .trans-seal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: calc(var(--ph) * 4.6); height: calc(var(--ph) * 4.6);
+    background: var(--red); color: #fffdf6; border-radius: 5px;
+    font-size: calc(var(--ph) * 2.4); line-height: 1;
+    margin-right: calc(var(--pw) * 1.4); transform: rotate(3deg) translateY(calc(var(--ph) * .4));
+    box-shadow: 2px 3px 0 rgba(47, 38, 24, .2);
+  }
+  .trans-head { display: flex; align-items: center; }
+  .trans-head .trans-g { letter-spacing: .3em; }
+  /* 手账预告照片墙：本卷各章主画斜贴 */
+  .trans-shot {
+    position: absolute; z-index: 6;
+    width: calc(var(--pw) * 21);
+    background: #fffdf6; padding: calc(var(--ph) * 1) calc(var(--ph) * 1) 0;
+    box-shadow: 0 6px 16px rgba(47, 38, 24, .26), 0 2px 4px rgba(47, 38, 24, .16);
+  }
+  .trans-shot img {
+    width: 100%; height: calc(var(--ph) * 26); object-fit: cover; display: block;
+  }
+  .trans-shot .cap {
+    padding: calc(var(--ph) * .8) 0 calc(var(--ph) * 1);
+    text-align: center; font-size: clamp(11px, calc(var(--ph) * 1.8), 15px);
+    color: #4a3a24; letter-spacing: .16em;
+  }
+  .trans-shot::before {
+    content: ''; position: absolute; z-index: 2;
+    top: calc(var(--ph) * -.9); left: 50%; transform: translateX(-50%) rotate(-2.5deg);
+    width: 32%; height: calc(var(--ph) * 2.2);
+    background: linear-gradient(180deg, rgba(222,206,160,.92), rgba(210,192,142,.78));
+    box-shadow: 0 1px 3px rgba(47, 38, 24, .18);
+  }
+  .trans-shot.solo { width: calc(var(--pw) * 25); }
+  .trans-shot.solo img { height: calc(var(--ph) * 33); }
+  .trans-shot.solo .cap { font-size: clamp(13px, calc(var(--ph) * 2.1), 17px); }
+
+  .hint-right {
+    position: absolute; bottom: calc(var(--ph) * 4.5); left: 50%; transform: translateX(-50%); z-index: 3;
+    font-size: clamp(12px, calc(var(--ph) * 2.2), 17px); letter-spacing: .4em; color: #fdf3d8;
+    text-shadow: 0 1px 8px rgba(40,28,10,.6);
+    animation: drift 2.2s ease-in-out infinite; white-space: nowrap;
+  }
+  @keyframes drift { 0%,100% { transform: translate(-50%, 0); opacity: .65; } 50% { transform: translate(calc(-50% + 12px), 0); opacity: 1; } }
+
+  /* ============ 卷首 / 卷尾 ============ */
+  .cover-c {
+    position: absolute; inset: 0; z-index: 4;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    padding-left: calc(var(--pw) * 6);
+  }
+  .cover-c.mid { align-items: center; padding-left: 0; text-align: center; }
+  .cover-plate {
+    background: #fffdf6; border: 3.5px solid #2f2618; border-radius: 14px;
+    padding: calc(var(--ph) * 1.6) calc(var(--pw) * 2.4) calc(var(--ph) * 1.8);
+    box-shadow: 7px 8px 0 rgba(47,38,24,.28);
+    transform: rotate(-1.2deg);
+  }
+  .cover-plate .t { font-size: clamp(30px, calc(var(--ph) * 7.2), 62px); line-height: 1.15; color: #33291a; letter-spacing: .08em; white-space: nowrap; }
+  .cover-plate .t .dot { color: var(--red); margin: 0 .06em; }
+  .cover-plate .sub { margin-top: calc(var(--ph) * .6); font-size: clamp(15px, calc(var(--ph) * 2.8), 26px); letter-spacing: .55em; text-indent: .55em; color: #5f4a2e; font-weight: 700; }
+  .cover-q {
+    margin-top: calc(var(--ph) * 5.2); max-width: calc(var(--pw) * 40);
+  }
+  .cover-org { margin-top: calc(var(--ph) * 5); font-size: clamp(11px, calc(var(--ph) * 2), 17px); letter-spacing: .3em; color: #fdf3d8; font-weight: 600; text-shadow: 0 1px 10px rgba(40,28,10,.7); }
+  .fin-q { margin-top: calc(var(--ph) * 2); max-width: calc(var(--pw) * 66); font-size: clamp(14px, calc(var(--ph) * 2.5), 23px); color: #4d3d24; line-height: 1.7; background: rgba(255,252,242,.85); padding: calc(var(--ph) * 1.1) calc(var(--pw) * 2.2); border-radius: 4px; box-shadow: 0 1px 8px rgba(96,70,30,.12); }
+  .fin-end { margin-top: calc(var(--ph) * 1.8); font-weight: 700; color: #37503f; background: rgba(250,247,238,.9); padding: calc(var(--ph) * .9) calc(var(--pw) * 2); border-radius: 4px; box-shadow: 0 1px 8px rgba(96,70,30,.12); }
+  .fin-list { margin-top: calc(var(--ph) * 2.4); display: flex; width: 92%; margin-left: auto; margin-right: auto; gap: calc(var(--pw) * .55); flex-wrap: nowrap; justify-content: center; }
+  .fin-list .fi { background: rgba(255,252,242,.85); border-top: 3px solid var(--c); padding: calc(var(--ph) * 1.4) calc(var(--pw) * .4) calc(var(--ph) * 1.5); flex: 1 1 0; min-width: 0; box-shadow: 3px 4px 0 rgba(47,38,24,.14); }
+  .fi .fn { font-size: clamp(13px, calc(var(--ph) * 2.05), 17px); font-weight: 700; color: var(--dk); }
+  .fi .fv { font-size: clamp(11px, calc(var(--ph) * 1.65), 14px); font-weight: 700; color: var(--dk); margin-top: calc(var(--ph) * .45); white-space: nowrap; letter-spacing: 0; }
+  .fi .fv i { font-style: normal; font-size: .55em; }
+  .fi .fl { font-size: clamp(9px, calc(var(--ph) * 1.5), 12px); color: #857663; margin-top: calc(var(--ph) * .45); line-height: 1.4; }
+
+  /* ============ 固定 UI ============ */
+  #ui { position: fixed; inset: 0; pointer-events: none; z-index: 45; }
+  #ui.fix { position: absolute; top: 0; left: 100%; width: var(--sw); height: var(--sh); transform: rotate(90deg); transform-origin: 0 0; }
+  #progress { position: absolute; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, #c9a24a, #a8842e); transition: width .15s linear; }
+  #chip { position: absolute; left: 2.4%; bottom: 2.6%; font-size: clamp(11px, calc(var(--ph) * 2), 15px); letter-spacing: .3em; color: #f7f1e3; background: rgba(62,53,39,.72); border-radius: 999px; padding: calc(var(--ph) * .9) 1.6%; opacity: 0; transition: opacity .5s; backdrop-filter: blur(3px); }
+  #chip.show { opacity: 1; }
+  #chip b { color: #ecc978; font-weight: 600; margin-right: .6em; }
+
+  #loader { position: fixed; inset: 0; z-index: 100; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .7s; }
+  #loader.out { opacity: 0; pointer-events: none; }
+  #loader .lt { font-size: min(9vh, 10.5vw); letter-spacing: .12em; color: #46392c; white-space: nowrap; }
+  #loader .ls { margin-top: 1.6vh; font-size: clamp(12px, 2.2vh, 17px); letter-spacing: .4em; color: #8a7a63; }
+  #loader .bar { width: 34vw; height: 2px; background: rgba(120,95,50,.25); margin-top: 4vh; position: relative; overflow: hidden; }
+  #loader .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #a8842e; transition: width .2s; }
+  #loader .rot { margin-top: 3.6vh; display: flex; align-items: center; gap: .55em; font-size: clamp(11px, 1.8vh, 14px); letter-spacing: .08em; color: #8a7a63; }
+  #loader .rot .rot-ico { display: inline-block; font-size: 1.5em; line-height: 1; color: #a8842e; animation: rotspin 2.2s ease-in-out infinite; }
+  @keyframes rotspin { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(70deg); } }
+  @media (min-aspect-ratio: 1/1) { #loader .rot { display: none; } }
+
+  /* ============ 生态章互动面板（沙退绿进/草方格/一图看五年） ============ */
+  .eco-i { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--ph) * 1.2); background: var(--paper); }
+  .eco-i::before { content: ''; position: absolute; inset: 0; background:
+      radial-gradient(ellipse 40% 55% at 12% 85%, rgba(111,156,83,.10), rgba(111,156,83,0) 70%),
+      radial-gradient(ellipse 35% 50% at 88% 18%, rgba(227,203,150,.14), rgba(227,203,150,0) 70%); pointer-events: none; }
+  .ei-head { position: relative; text-align: center; z-index: 2; }
+  .ei-title { font-size: clamp(20px, calc(var(--ph) * 4.6), 36px); color: var(--dk); letter-spacing: .06em; text-shadow: 0 1px 0 rgba(255,253,246,.8), 0 0 12px rgba(255,253,246,.9); }
+  .ei-hint { margin-top: calc(var(--ph) * .3); font-size: clamp(11px, calc(var(--ph) * 1.75), 14px); color: #8a7c5e; text-shadow: 0 1px 0 rgba(255,253,246,.8), 0 0 10px rgba(255,253,246,.9); }
+  .ei-card { position: relative; border-radius: 12px; overflow: hidden; border: 2px solid rgba(60,90,44,.28); box-shadow: 4px 6px 0 rgba(47,38,24,.14); background: #f3ecda; z-index: 2; }
+  .ei-card .scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cmp-chip { position: absolute; top: 4.5%; padding: .18em .85em; border-radius: 999px; background: rgba(255,253,246,.9); border: 1px solid rgba(60,90,44,.3); font-size: clamp(11px, calc(var(--ph) * 1.7), 14px); color: #4a3c26; z-index: 3; }
+  .cmp-sand { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; overflow: hidden; z-index: 1; }
+  .cmp-sand .sand-inner { position: absolute; top: 0; left: 0; height: 100%; aspect-ratio: 8 / 5; }
+  .cmp-sand .sand-inner svg { width: 100%; height: 100%; display: block; }
+  .cmp-edge { position: absolute; top: 0; bottom: 0; width: 3px; background: #3c5a2c; z-index: 2; box-shadow: 0 0 6px rgba(47,38,24,.3); }
+  .cmp-handle { position: absolute; top: 50%; width: calc(var(--ph) * 11); height: calc(var(--ph) * 11); margin-left: calc(var(--ph) * -5.5); margin-top: calc(var(--ph) * -5.5); border-radius: 50%; background: #fffdf6; border: 2.5px solid #3c5a2c; display: flex; align-items: center; justify-content: center; color: #3c5a2c; font-size: clamp(14px, calc(var(--ph) * 2.6), 22px); cursor: ew-resize; touch-action: none; z-index: 5; box-shadow: 0 2px 10px rgba(60,40,10,.28); user-select: none; }
+  .ei-cap { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); max-width: 92%; background: rgba(255,253,246,.95); border: 1.5px solid #6f9c53; border-radius: 999px; padding: calc(var(--ph) * .8) calc(var(--pw) * 2.2); text-align: center; z-index: 4; }
+  .ei-cap .t { font-family: 'Ma Shan Zheng', 'STKaiti', 'KaiTi', serif; font-weight: 700; font-size: clamp(13px, calc(var(--ph) * 2.3), 19px); color: #3c5a2c; }
+  .ei-cap .s { font-size: clamp(10px, calc(var(--ph) * 1.6), 13px); color: #8a7c5e; margin-top: .1em; }
+  .ei-btns { position: relative; display: flex; gap: calc(var(--pw) * 1.4); z-index: 2; }
+  .ei-btn { background: #fffdf6; border: 1.5px solid #b9c9a0; color: #3c5a2c; padding: calc(var(--ph) * .9) calc(var(--pw) * 2.4); border-radius: 999px; font-size: clamp(12px, calc(var(--ph) * 1.9), 15px); font-weight: 700; cursor: pointer; white-space: nowrap; transition: background .25s, color .25s, border-color .25s; }
+  .ei-btn.on { background: #6f9c53; color: #fffdf6; border-color: #6f9c53; box-shadow: 0 2px 6px rgba(60,90,44,.3); }
+  .hotspot { cursor: pointer; }
+  .hotspot circle.dot { transition: r .25s; }
+  .hotspot.on circle.dot { fill: #3c5a2c; }
+  .hotspot.on circle.ring { opacity: 1; }
+  .hotspot circle.ring { opacity: 0; fill: none; stroke: #3c5a2c; stroke-width: 1.5; transition: opacity .25s; }
+  /* 大漠五绝 · 逐一点亮 */
+  .wu-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wu-hot { position: absolute; transform: translate(-50%, -50%); z-index: 4; width: calc(var(--ph) * 8.5); height: calc(var(--ph) * 8.5); border-radius: 50%; background: rgba(255,253,246,.9); border: 2px solid #c98f2e; color: #7a5515; display: flex; align-items: center; justify-content: center; font-size: clamp(14px, calc(var(--ph) * 2.6), 22px); cursor: pointer; box-shadow: 0 2px 8px rgba(96,70,30,.3); transition: background .25s, color .25s; user-select: none; }
+  .wu-hot.on { background: #c98f2e; color: #fffdf6; }
+  .wu-mini { position: absolute; transform: translate(-50%, 0); z-index: 3; font-size: clamp(11px, calc(var(--ph) * 1.8), 15px); color: #7a5515; font-weight: 700; text-shadow: 0 1px 0 rgba(255,253,246,.95), 0 0 10px rgba(255,253,246,.95), 0 0 4px rgba(255,253,246,1); pointer-events: none; white-space: nowrap; }
+  .wu-pop { position: absolute; inset: 0; z-index: 30; background: rgba(47,38,24,.62); display: none; align-items: center; justify-content: center; cursor: pointer; }
+  .wu-pop.show { display: flex; }
+  .wu-pop .ph { background: #fffdf6; border-radius: 10px; padding: calc(var(--ph) * 1.6) calc(var(--ph) * 1.6) calc(var(--ph) * 1.1); box-shadow: 0 14px 50px rgba(30,22,10,.55), 0 0 0 1px rgba(96,70,30,.12); width: calc(var(--pw) * 82); transform: rotate(-.8deg); }
+  .wu-pop .ph img { display: block; width: 100%; height: calc(var(--ph) * 68); object-fit: cover; border-radius: 4px; border: 1px solid rgba(96,70,30,.14); }
+  .wu-pop .ph .noimg { height: calc(var(--ph) * 68); display: flex; align-items: center; justify-content: center; background: #f3ecda; border-radius: 4px; color: #8a7c5e; letter-spacing: .1em; }
+  .wu-pop .ph .cap { display: flex; align-items: center; justify-content: center; gap: .45em; margin-top: calc(var(--ph) * 1.1); font-size: clamp(13px, calc(var(--ph) * 2.3), 19px); color: #4a3c26; font-weight: 700; }
+  .wu-pop .ph .cap .seal { flex: none; width: 1.45em; height: 1.45em; border-radius: 4px; background: #a63a26; color: #fffdf6; display: inline-flex; align-items: center; justify-content: center; font-size: .92em; box-shadow: 0 1px 3px rgba(96,30,10,.35); }
+
+  .rv { opacity: 0; transform: translateX(48px); transition: opacity .9s cubic-bezier(.2,.65,.3,1), transform .9s cubic-bezier(.2,.65,.3,1); }
+  .rv.up { transform: translate(48px, 20px); }
+  .rv.pop { transform: scale(.7) rotate(4deg); }
+  .rv.on { opacity: 1; transform: none; }
+  .rv.pop.on { transform: rotate(var(--rot, -1.2deg)); }
+</style>
+</head>
+<body data-page-node-id="X5Q6lBN048pc2i1MOh2oM6">
+
+<div id="loader" data-page-node-id="jO3qM0yelc0uSkyf6z3xDu">
+  <div class="lt kai" data-page-node-id="gu8xoUoGEhDb0MrID6vqQC">答卷 · 奋进五年</div>
+  <div class="ls" data-page-node-id="arc2quOOOEwFlGjnYDnofh">阿拉善右旗融媒体中心 系列专题</div>
+  <div class="bar" data-page-node-id="hAVRKAbOnveKHsIWThu1f9"><i id="lbar" data-page-node-id="eIJuDvFbylxk9AoqYniXUt"></i></div>
+  <div class="rot" data-page-node-id="kR7qM2pW9dLc4vTn"><span class="rot-ico">⟳</span>叮！请旋转手机解锁完整画面</div>
+</div>
+
+<div id="scroller" data-page-node-id="UqnyPBhkYpqpNL1FL7vEgf"></div>
+<div id="grain" data-page-node-id="WyTKty7qkoZVXOcHySne5e"></div>
+<div id="ui" data-page-node-id="PA1vYsjYK9A3beVWHjTBBE">
+  <div id="progress" data-page-node-id="RMN8pSlqWEGDFPVixicj2B"></div>
+  <div id="chip" data-page-node-id="XNMFqX865MwBP4cXrFCwKo"><b id="chip-n" data-page-node-id="HazLfGQBthoSowglFi6i6d"></b><span id="chip-t" data-page-node-id="EDRFQ5CveJrdws99JACT0V"></span></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+(async function () {
+  'use strict';
+  /* ================= 数据（漫画版：正文拆成短句气泡条） ================= */
+  var CH = [
+    { id: 'eco', group: '第一卷 · 生态为基', name: '生态治沙', c: '#6f9c53', dk: '#3c5a2c',
+      bg: 'img/wc/eco-green-dune.jpg', bg2: 'img/wc/eco-grid.jpg', art: false,
+      q: '风沙步步紧逼，怎样让绿色步步向前？',
+      beats: [
+        '#🌿 一幅绿富同兴画卷',
+        '草方格顺着沙梁一格格铺展，阿拉腾朝格、曼德拉、雅布赖三处万亩治沙基地串点成带，458 万亩青绿，向着苍茫沙海深处不断延伸。11.38 万亩肉苁蓉依附梭梭生长，在荒漠里长出增收希望。黄沙植绿，沙海生金。'
+      ],
+      quote: ['看到沙地慢慢变绿，既能挣钱，也为家乡出一份力，心里很踏实。', '治沙工人 付明良', 'img/wc/eco-strawgrid-people-wc.jpg', '众人铺设草方格固沙', 'top:34%'],
+      end: '<span class="nw">每一寸新绿，</span><wbr><span class="nw">都是留给家园最珍贵的答卷。</span>',
+      stats: [['458', '万亩', '累计完成生态建设'], ['11.38', '万亩', '肉苁蓉人工接种'], ['3', '个', '万亩种植基地'], ['5480', '亩', '镇区绿化管护']],
+      pol: [] },
+    { id: 'tour', group: '第二卷 · 产业兴旗', name: '文旅兴旗', c: '#c98f2e', dk: '#7a5515',
+      bg: 'img/wc/tour-pinktexture.jpg', bg2: 'img/wc/tour-camelline.jpg', art: false,
+      q: '世界级的风景，怎样变成老百姓的好光景？',
+      beats: [
+        '#🏜️ 一张世界遗产名片',
+        '2024 年 7 月，“巴丹吉林沙漠—沙山湖泊群”载入《世界遗产名录》，大漠秘境走向世界。五年时光里，1080.83 万人次奔赴沙海赴约，带来 74.693 亿元文旅综合收益，120 户农牧民依托风光吃上稳定“旅游饭”，每户年均增收 8 万元。'
+      ],
+      quote: ['申遗成功是荣誉，更是一道考题。', '阿拉善右旗文旅广电局局长 宋杰博', 'img/wc/tour-rally.jpg', '沙海越野', 'top:50%'],
+      end: '<span class="nw">风景的价值，</span><wbr><span class="nw">更在家乡越来越好的日子里。</span>',
+      stats: [['1080.83', '万人次', '五年累计接待游客'], ['74.693', '亿元', '旅游综合收入'], ['120', '户', '吃上“旅游饭”'], ['8', '万元', '户均年增收']],
+      pol: [] },
+    { id: 'camel', group: '第二卷 · 产业兴旗', name: '驼业富民', c: '#b57a45', dk: '#5e3c1e',
+      bg: 'img/wc/camel-dawn.jpg', bg2: 'img/wc/camel-milk-wc.jpg', art: false,
+      q: '一峰峰骆驼，怎样驮出一条致富路？',
+      beats: [
+        '#🐫 一条“中国驼奶之乡”的振兴之路',
+        '8.2 万峰阿拉善双峰驼，是这片戈壁独有的生机。驼奶收购量从 2022 年 4000 吨稳步攀升至 2 万吨，苏木持续完善养殖配套，为牧民搭建饲草料库、冬用驼圈，笋布尔巴图家便是受益的缩影。到 2025 年，骆驼产业全产业链产值达到 25 亿元，136 款驼乡产品走出戈壁，销往全国各地。'
+      ],
+      quote: null, pc: null,
+      end: '<span class="nw">驼铃声里有传承，</span><wbr><span class="nw">驼奶香里有希望。</span>',
+      stats: [['8.2', '万峰', '双峰驼存栏'], ['2', '万吨', '驼奶年收购量'], ['25', '亿元', '全产业链产值'], ['136', '种', '骆驼产品']],
+      pol: [] },
+    { id: 'soda', group: '第二卷 · 产业兴旗', name: '天然碱业', c: '#5f7d93', dk: '#374e60',
+      bg: 'img/wc/soda-towers.jpg', bg2: 'img/wc/soda-aerial.jpg', art: false,
+      q: '戈壁深处藏着宝，怎样把资源优势变成发展优势？',
+      beats: [
+        '#⚙️ 一个产业腾飞引擎',
+        '从打下第一根桩基，到稳定投产增效，塔木素天然碱项目在戈壁上拔地而起。项目总投资 237.7 亿元，探明矿石量 10.78 亿吨，年产纯碱 780 万吨、小苏打 200 万吨；如今已累计产出 2000 万吨产品，创造产值 200 多亿元，纳税突破 13 亿元，为地方发展注入强劲动能。'
+      ],
+      quote: ['能扎根戈壁、参与世界级碱矿项目建设，我特别自豪。', '内蒙古博源银根矿业纯碱厂副厂长 刘松', 'img/wc/soda-control.jpg', '中控室里的坚守', 'top:46%'],
+      end: '<span class="nw">让沉睡的资源苏醒，</span><wbr><span class="nw">让戈壁的价值生长。</span>',
+      stats: [['10.78', '亿吨', '探明矿石量'], ['237.7', '亿元', '项目总投资'], ['780', '万吨', '年产纯碱'], ['2000', '万吨', '累计产品产量']],
+      pol: [] },
+    { id: 'edu', group: '第三卷 · 民生暖旗', name: '教育体育', c: '#c65a40', dk: '#6e3520',
+      bg: 'img/wc/edu-run.jpg', bg2: 'img/wc/edu-campus.jpg', art: false,
+      q: '山再远、路再长，怎样让每个孩子都有好起点？',
+      beats: [
+        '#📖 一份暖心育人答卷',
+        '近 1.9 亿元资金持续投向校园，不断更新办学硬件。263.47 万元助学资金，为 4023 人次学子托举求学路，牢牢守住不让一个孩子因贫失学的底线。阿拉善右旗第一中学以“青蓝工程”传帮带培育师资，城乡“十五分钟健身圈”落地，让书香与活力洒满驼乡。'
+      ],
+      quote: null, pc: null,
+      end: '<span class="nw">让驼乡的孩子和城里的孩子</span><br><span class="nw">站上同一条起跑线。</span>',
+      stats: [['1.9', '亿元', '改善校园基础设施'], ['4023', '人次', '学生资助兜底'], ['7·40·9', '个', '体育设施全覆盖'], ['2', '小时/日', '综合体育活动']],
+      pol: [],
+      more: [{ bg: 'img/wc/edu-class.jpg', end: '<span class="nw">让驼乡的孩子和城里的孩子</span><br><span class="nw">站上同一条起跑线。</span>' }] },
+    { id: 'health', group: '第三卷 · 民生暖旗', name: '医疗卫生', c: '#3f8a80', dk: '#245a52',
+      bg: 'img/wc/med-dialysis.jpg', bg2: 'img/wc/med-dialysis-nurse.jpg', art: false,
+      q: '看病路太远，怎样让健康服务走到家门口？',
+      beats: [
+        '#🏥 一道就近就医屏障',
+        '血液透析室落户阿拉善右旗人民医院，极大改善了尿毒症患者每周长途奔波求医的日子。64 排螺旋 CT、互联网医院陆续投用，名老蒙医药专家工作室接续传承蒙医“一人一方”的诊疗智慧。6000 余万元投入完善基建与设备，把可靠的诊疗服务送到百姓家门口。'
+      ],
+      quote: ['现在在家门口就能治疗，省时省力，实实在在的大好事。', '巴丹吉林镇居民 乌兰其其格', null, null],
+      end: '<span class="nw">看病少些奔波，</span><wbr><span class="nw">守护不因距离而缺席。</span>',
+      stats: [['4000', '万元+', '医疗卫生基建投入'], ['2000', '万元+', '诊疗设备投入'], ['64', '排', 'CT 落地旗人民医院'], ['1', '个', '名老蒙医药专家工作室']],
+      more: [{ bg: 'img/wc/med-homevisit.jpg', pol: [], note: '健康服务走进家门，量血压、建档案，家庭医生成了牧民的熟人。', end: '<span class="nw">看病少些奔波，</span><wbr><span class="nw">守护不因距离而缺席。</span>' }] },
+    { id: 'housing', group: '第三卷 · 民生暖旗', name: '住建宜居', c: '#9a5a82', dk: '#5e3452',
+      bg: 'img/wc/housing-panorama.jpg', bg2: 'img/wc/housing-street2.jpg', art: false,
+      q: '老房子怎样焕新颜？日子怎样过得更舒心？',
+      beats: [
+        '#🏠 一方安居新景',
+        '14 个老旧小区、17.97 万平方米楼栋完成改造，1920 户居民告别旧居的不便。15 部加装电梯落成，圆了老人轻松下楼的心愿；同步更新超 60 公里供热、供水、污水管网，修缮 5.74 公里城区道路，小镇在细微处慢慢变得温暖宜居。'
+      ],
+      quote: ['现在改造完外面也平整了，还改造了电梯，条件越来越好了。', '巴丹吉林镇居民 吴江云', 'img/wc/housing-elevator.jpg', '加装电梯直上家门', 'top:38%', 'as-note'],
+      bnote: '街巷整治、外立面焕新，出门就是干净平整的街道。',
+      end: '<span class="nw">一部电梯托起方便，</span><wbr><span class="nw">一条管网守住冷暖。</span>',
+      stats: [['14', '个', '老旧小区·1920户'], ['15', '部', '加装电梯'], ['60', '公里+', '管网更新'], ['5.74', '公里', '道路改造']],
+      pol: [],
+      more: [
+        { bg: 'img/wc/housing-town.jpg', suf: '三续',
+          note: '巴丹吉林镇区绿荫成网，“推窗见绿、出门入园”成了居民的日常。',
+          end: '<span class="nw">一部电梯托起方便，</span><wbr><span class="nw">一条管网守住冷暖。</span>' }
+      ] },
+    { id: 'border', group: '第四卷 · 同心固边', name: '守边固防', c: '#4a6a9e', dk: '#2c4264',
+      bg: 'img/wc/border-sunset.jpg', art: false,
+      bg2: 'img/wc/border-salute.jpg',
+      q: '边境线那么长，怎样让守边有力量、生活有保障？',
+      beats: [
+        '#🛡️ 一肩边境守护担当',
+        '尼玛老人一家驻守边境“8 号点”，祖孙三代接力戍边五十余年，一顶毡房，就是一方永不撤岗的哨所。1.51 亿元生态、惠民优抚补贴直达塔木素布拉格苏木，守护边境线上的烟火与安宁。'
+      ],
+      quote: ['通了网电，手机随时有信号，守边放牧的日子越来越有奔头。', '塔木素布拉格苏木格日勒图嘎查党支部书记 宝日扣', 'img/wc/border-look.jpg', ''],
+      end: '<span class="nw">守的是万家灯火，</span><wbr><span class="nw">护的是山河无恙。</span>',
+      stats: [['50', '余载', '三代接力戍边'], ['1.51', '亿元', '生态惠民补贴'], ['928', '户', '各族群众比邻而居'], ['66', '户', '通电升级改造']],
+      pol: [],
+      /* 第三、四屏：每张代表图独立成屏 */
+      more: [
+        { bg: 'img/wc/border-nima.jpg',
+          note: '从尼玛老人一家的毡房哨所，到雪地列队的女子护边队——五十余载，守边的人换了一代又一代，界碑旁的脚印从未断过。',
+          pc: ['img/wc/border-stone.jpg', '界碑旁的巡逻路'],
+          pol: [['img/wc/border-patrol.jpg', '']] },
+        { bg: 'img/wc/border-snow.jpg',
+          note: '巍峨国门下，女子护边队是一道亮丽的风景线。',
+          pc: ['img/wc/border-salute2.jpg', '', 'top:21%'],
+          end: '<span class="nw">守的是万家灯火，</span><wbr><span class="nw">护的是山河无恙。</span>' }
+      ] }
+  ];
+  var NUM_CN = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌'];
+  var TRANS = {
+    t1: { c: '#c98f2e', wm: '贰', g: '第二卷 · 产业兴旗', title: '从生态之美到发展之美',
+      chips: [['考题二', '文旅兴旗'], ['考题三', '驼业富民'], ['考题四', '天然碱业']],
+      p: '沙海渐绿，守住了家园，也守住了这片土地独一无二的自然禀赋。如何让大漠风光被更多人看见，让生态之美转化为发展之力？阿拉善右旗把答案写进了文旅融合的实践中。' },
+    t2: { c: '#c65a40', wm: '叁', g: '第三卷 · 民生暖旗', title: '从产业发展到民生温度',
+      chips: [['考题五', '教育体育'], ['考题六', '医疗卫生'], ['考题七', '住建宜居']],
+      p: '一片沙海，带来八方游客；一峰骆驼，承载牧民生计；一方资源，孕育产业发展的新动能。产业发展夯实的是经济家底，发展的最终落点，则是千家万户的幸福生活。' },
+    t3: { c: '#4a6a9e', wm: '肆', g: '第四卷 · 同心固边', title: '从万家灯火到北疆安宁',
+      chips: [['考题八', '守边固防']],
+      p: '日子越过越好，离不开一代代人的守护。在阿拉善右旗，边境线上有世代相传的坚守，也有不断完善的基础保障。让守边人安心，让边疆群众暖心，是这份发展答卷上不可或缺的一笔。' }
+  };
+
+  /* ================= 云端可编辑内容（后台改 → 这里读 → 无网用内置默认） ================= */
+  var C = {
+    cover: { bg: 'img/wc/cover-gold.jpg', title: '答卷·奋进五年', tag: '开卷四问',
+      questions: '生态如何守？产业如何兴？|日子如何暖？边疆如何稳？',
+      org: '五年耕耘 · 八道考题 · 阿拉善右旗融媒体中心系列专题' },
+    ending: { bg: 'img/wc/housing-lake.jpg', title: '八笔落纸 · 共答一卷',
+      lead: '让沙海有绿，让产业有根，让百姓有盼，让边疆有安——这就是阿拉善右旗五年来的回答。',
+      end1: '大漠不负耕耘者，植一抹青绿，收万里鎏金。',
+      end2: '长卷新展，赓续前行。下一个五年，驼铃伴长风，再赴新程。',
+      org: '完整答卷 · 见「亮丽阿右旗」微信公众号八个篇章' }
+  };
+  var NUM_CN2 = ['一', '二', '三', '四', '五', '六', '七', '八'];
+  function fmtEnd(s) {
+    if (!s) return s;
+    if (s.indexOf('|') > -1) return s.split('|').map(function (p) { return '<span class="nw">' + p + '</span>'; }).join('<br>');
+    var i = s.indexOf('，');
+    if (i > -1) return '<span class="nw">' + s.slice(0, i + 1) + '</span><wbr><span class="nw">' + s.slice(i + 1) + '</span>';
+    return s;
+  }
+  function dotTitle(s) { return String(s).split('·').join('<span class="dot">·</span>'); }
+  function decorateTrans() {
+    var spec = { t1: 1, t2: 2, t3: 3 };
+    for (var k in spec) {
+      var t = TRANS[k], i = spec[k];
+      if (!t || !CH[i]) continue;
+      t.wm = NUM_CN[i];
+      t.g = CH[i].group;
+      t.chips = [];
+      for (var j = i; j < Math.min(i + 3, CH.length); j++) t.chips.push(['考题' + NUM_CN2[j], CH[j].name]);
+    }
+  }
+  function applyContent(D) {
+    if (D.cover) for (var k in D.cover) if (D.cover[k]) C.cover[k] = D.cover[k];
+    if (D.ending) for (var k2 in D.ending) if (D.ending[k2]) C.ending[k2] = D.ending[k2];
+    if (D.trans) for (var t in D.trans) if (TRANS[t]) {
+      if (D.trans[t].title) TRANS[t].title = D.trans[t].title;
+      if (D.trans[t].p) TRANS[t].p = D.trans[t].p;
+    }
+    if (Array.isArray(D.chapters)) D.chapters.forEach(function (cd, i) {
+      var d = CH[i];
+      if (!d || !cd) return;
+      ['name', 'group', 'q'].forEach(function (f) { if (cd[f]) d[f] = cd[f]; });
+      if (cd.bg) d.bg = cd.bg;
+      if (cd.bg2) d.bg2 = cd.bg2;
+      if (cd.bnote !== undefined) d.bnote = cd.bnote;
+      if (Array.isArray(cd.beats) && cd.beats.length) d.beats = cd.beats.slice(0, 3);
+      if (cd.end) d.end = fmtEnd(cd.end);
+      if (Array.isArray(cd.stats) && cd.stats.length === 4) d.stats = cd.stats.map(function (s) { return [s[0], s[1], s[2]]; });
+      if (cd.quote !== undefined) {
+        var q = cd.quote, dq = d.quote || [];
+        d.quote = q ? [q.text || dq[0] || '', q.by || dq[1] || '', q.img || null, q.cap || null,
+                       q.pos || (q.img ? dq[4] || 'top:40%' : null), q.extra || dq[5] || null] : null;
+        if (d.quote && !d.quote[4] && !d.quote[5]) d.quote.length = 4;
+      }
+      if (cd.pc !== undefined) d.pc = cd.pc ? [cd.pc.img, cd.pc.cap || '', cd.pc.pos || '', cd.pc.cls || ''] : null;
+      if (Array.isArray(cd.more) && cd.more.length) d.more = cd.more.map(function (m) {
+        var o = { bg: m.bg };
+        if (m.suf) o.suf = m.suf;
+        if (m.note) o.note = m.note;
+        if (m.end) o.end = fmtEnd(m.end);
+        if (m.pc) o.pc = [m.pc.img, m.pc.cap || '', m.pc.pos || '', m.pc.cls || ''];
+        if (Array.isArray(m.pol)) o.pol = m.pol.map(function (p) { return [p.img, p.cap || '']; });
+        return o;
+      });
+    });
+    decorateTrans();
+  }
+  try {
+    if (window.WorkBuddyCloud) {
+      var cloud = WorkBuddyCloud.createWorkBuddyCloud({
+        endpoint: 'https://dajuan-five-years.app.workbuddy.host',
+        publishableKey: 'wbpk_0xWHrf7pjV9dpAkGMpAE5N_fnsMx4jYczdji5s8BDJ7AYXoXdO0Veue'
+      });
+      var rDoc = await cloud.database.from('story_doc').select('data').eq('slug', 'main').maybeSingle();
+      if (rDoc.data && rDoc.data.data) applyContent(rDoc.data.data);
+    }
+  } catch (e) { /* 读不到就用内置默认，长卷照常渲染 */ }
+
+  /* ================= 组装 ================= */
+  var scroller = document.getElementById('scroller');
+  var track = document.createElement('div');
+  track.id = 'track';
+  scroller.appendChild(track);
+  var html = '';
+
+  /* ---- 卷首：全屏照片 + 漫画标题牌 ---- */
+  html += '<section class="panel" id="p-cover">' +
+    '<div class="bg"><img src="' + C.cover.bg + '" alt=""></div>' +
+    '<div class="cover-c">' +
+      '<div class="cover-plate rv pop" style="--rot:-1.2deg">' +
+        '<div class="t kai">' + dotTitle(C.cover.title) + '</div>' +
+      '</div>' +
+      '<div class="cover-q rv" style="transition-delay:.25s">' +
+        '<div class="bubble kai" style="position:relative;max-width:none;display:inline-block">' +
+          '<span class="b-tag">' + C.cover.tag + '</span>' +
+          '<div class="b-t">' + String(C.cover.questions).replace(/\|/g, '<br>') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cover-org rv" style="transition-delay:.4s">' + C.cover.org + '</div>' +
+    '</div>' +
+    '<div class="hint-right">向右滑动 · 展开答卷 →</div>' +
+  '</section>';
+
+  function transPanel(t, shots) {
+    var pos = shots.length > 1 ? [
+      ['30%', '10%', '-4deg', .3],
+      ['10%', '32%', '2.5deg', .42],
+      ['24%', '55%', '-2.5deg', .54]
+    ] : [['20%', '16%', '2deg', .3]];
+    var htmlS = shots.map(function (d, si) {
+      var p = pos[si % pos.length];
+      return '<div class="trans-shot rv pop' + (shots.length === 1 ? ' solo' : '') + '" style="right:' + p[0] + ';top:' + p[1] + ';--rot:' + p[2] + ';transition-delay:' + p[3] + 's">' +
+        '<img src="' + d.bg + '" alt=""><div class="cap kai">' + d.name + '</div></div>';
+    }).join('');
+    return '<section class="panel trans" style="--c:' + t.c + '">' +
+      '<div class="trans-in">' +
+        '<div class="trans-head kai rv"><span class="trans-seal kai">' + t.wm + '</span><span class="trans-g">' + t.g + '</span></div>' +
+        '<div class="trans-line rv"></div>' +
+        '<div class="trans-t kai rv" style="transition-delay:.25s">' + t.title + '</div>' +
+        '<div class="trans-p rv" style="transition-delay:.4s">' + t.p + '</div>' +
+      '</div>' + htmlS + '</section>';
+  }
+
+  /* ---- 章节漫画分镜（每章两屏：主画屏 + 人物细节屏） ---- */
+  function dunesHtml(d) {
+    return '<svg class="dune-top" viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0,90 L0,50 Q200,16 430,44 T860,34 T1200,52 L1200,90 Z" fill="' + d.c + '"/></svg>' +
+      '<svg class="dune-bot" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0,0 L0,30 Q260,8 520,26 T1040,18 T1200,30 L1200,0 Z" fill="' + d.c + '"/></svg>';
+  }
+  function numtagHtml(st, side, top, rot, delay) {
+    return '<div class="numtag rv ' + rot + '" style="' + side + ':1.8%;' + top + ';transition-delay:' + delay + 's">' +
+      '<div class="n kai"><b data-num="' + st[0] + '">0</b><i>' + st[1] + '</i></div>' +
+      '<div class="l">' + st[2] + '</div></div>';
+  }
+  function sayHtml(d, side, top, wide, delay) {
+    return '<div class="say rv" style="' + side + ':6%;' + top + ';' + (wide ? 'max-width:calc(var(--pw)*44);' : '') + 'transition-delay:' + delay + 's">' +
+      '<div class="s-t">“' + d.quote[0] + '”</div>' +
+      '<div class="s-by">—— ' + d.quote[1] + '</div></div>';
+  }
+  function photoCardHtml(src, cap, side, top, delay, cls) {
+    return '<div class="photo-card rv pop ' + (cls || '') + '" style="' + side + ':6.5%;' + top + ';transition-delay:' + delay + 's">' +
+      '<img src="' + src + '" alt="" onerror="this.parentNode.style.display=\'none\'">' +
+      (cap ? '<div class="cap kai">' + cap + '</div>' : '') + '</div>';
+  }
+  function polaroidHtml(p, side, pos, delay) {
+    return '<div class="polaroid rv pop pol-a" style="' + side + ':' + pos + ';--rot:-3deg;transition-delay:' + delay + 's">' +
+      '<img src="' + p[0] + '" alt="" onerror="this.parentNode.style.display=\'none\'">' +
+      (p[1] ? '<div class="cap kai">' + p[1] + '</div>' : '') + '</div>';
+  }
+  function beatsHtml(d) {
+    return d.beats.map(function (b, j) {
+      if (b.charAt(0) === '#') {
+        return '<div class="rv" style="transition-delay:.28s;font-weight:700;color:' + d.dk + ';font-size:clamp(13px,calc(var(--ph)*2.1),17px);letter-spacing:.02em">' + b.slice(1) + '</div>';
+      }
+      return '<div class="rv" style="transition-delay:' + (.28 + j * .16) + 's;display:flex;align-items:flex-start;gap:.55em;margin-top:' + (j ? 'calc(var(--ph)*.9)' : 'calc(var(--ph)*.7)') + '">' +
+        '<span style="flex:none;width:.62em;height:.62em;border-radius:50%;background:' + d.c + ';margin-top:.42em;box-shadow:0 0 0 2px #fffdf6,0 0 0 3.5px ' + d.c + '66"></span>' +
+        '<span style="font-size:clamp(12px,calc(var(--ph)*1.8),15px);line-height:1.7;color:#4a3c26;text-align:justify;text-justify:inter-ideograph">' + b + '</span></div>';
+    }).join('');
+  }
+
+  /* ===== 生态章互动屏：沙退绿进（拖动对比）/ 草方格三步 / 一图看五年 ===== */
+  var ECO_CMP_CAPS = null, ECO_STEP_CAPS = [
+    { t: '草秆扎入沙中，一格一格，锁住流沙', s: '' },
+    { t: '草方格里栽下梭梭、沙拐枣', s: '沙生植物安家落户，沙地长出新绿' },
+    { t: '围栏管护 · 封育复壮', s: '绿住得下、活得久，一年比一年多' }
+  ], ECO_MAP_CAPS = [
+    { t: '“三北”六期 · 东南缘流沙区治理加快推进', s: '草方格铺向沙海深处，锁住流动沙丘' },
+    { t: '蒙甘交界 · 联防联治', s: '边界地带同铺一张网，不再有治理盲区' },
+    { t: '梭梭林下生“金” · 11.38 万亩肉苁蓉', s: '治沙与增收，一块地两本账' },
+    { t: '巴丹吉林镇及周边绿化管护面积 5480 亩', s: '推窗见绿、出门入园' }
+  ];
+  function ecoComparePanel(d) {
+    return '<section class="panel eco-i" data-name="壹|生态治沙" style="--c:' + d.c + ';--dk:' + d.dk + '">' +
+      '<div class="bg"><img src="img/wc/eco-green-dune.jpg" alt=""></div>' +
+      '<div class="ei-head rv pop" style="transition-delay:.1s"><div class="ei-title kai">沙退 · 绿进</div>' +
+      '<div class="ei-hint">按住手柄往右拖，黄沙一步步变成绿洲；往左拖，回到五年前</div></div>' +
+      '<div class="ei-card cmp rv" style="width:calc(var(--pw)*54);aspect-ratio:8/5;transition-delay:.22s">' +
+        '<svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">' +
+          '<rect width="800" height="500" fill="#f3ecda"/>' +
+          '<circle cx="655" cy="86" r="40" fill="#f0d78f" opacity=".85"/>' +
+          '<path d="M0 245 Q210 175 430 238 T800 212 V500 H0 Z" fill="#b3c98f"/>' +
+          '<path d="M0 330 Q260 255 520 328 T800 305 V500 H0 Z" fill="#9cb96f" opacity=".92"/>' +
+          '<g stroke="#7e9c56" stroke-width="1.4" opacity=".45">' +
+            '<path d="M0 370 Q400 340 800 375 M0 415 Q400 385 800 420 M0 460 Q400 430 800 465"/>' +
+            '<path d="M90 340 L85 500 M210 335 L205 500 M330 345 L327 500 M450 335 L448 500 M570 340 L570 500 M690 330 L692 500"/>' +
+          '</g>' +
+          '<g><ellipse cx="170" cy="375" rx="26" ry="14" fill="#55823e"/><rect x="167" y="380" width="6" height="16" fill="#6b5a34"/>' +
+          '<ellipse cx="300" cy="345" rx="20" ry="11" fill="#55823e"/><rect x="298" y="350" width="5" height="13" fill="#6b5a34"/>' +
+          '<ellipse cx="440" cy="380" rx="24" ry="13" fill="#4f7a3a"/><rect x="438" y="386" width="5" height="15" fill="#6b5a34"/></g>' +
+        '</svg>' +
+        '<div class="cmp-sand"><div class="sand-inner">' +
+          '<svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">' +
+            '<rect width="800" height="500" fill="#f3ecda"/>' +
+            '<circle cx="700" cy="78" r="38" fill="#f2dc9c" opacity=".85"/>' +
+            '<path d="M0 240 Q220 158 460 228 T800 198 V500 H0 Z" fill="#e4cd97"/>' +
+            '<path d="M0 345 Q300 272 560 342 T800 318 V500 H0 Z" fill="#d9ba7f"/>' +
+            '<g stroke="#c2a267" stroke-width="2" fill="none" opacity=".55" stroke-dasharray="10 9">' +
+              '<path d="M120 200 Q320 150 560 195 M240 290 Q460 245 700 285"/></g>' +
+            '<g stroke="#a98d58" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8">' +
+              '<path d="M300 430 l0 -22 M300 416 l-9 -10 M300 416 l9 -10 M510 442 l0 -20 M510 430 l-8 -9 M510 430 l8 -9 M650 420 l0 -18 M650 410 l-7 -8 M650 410 l7 -8"/></g>' +
+          '</svg>' +
+        '</div></div>' +
+        '<div class="cmp-edge" style="left:50%"></div>' +
+        '<div class="cmp-chip" style="left:3.5%">五年前</div><div class="cmp-chip" style="right:3.5%">如今</div>' +
+        '<div class="cmp-handle" style="left:50%"><span>⇔</span></div>' +
+        '<div class="ei-cap"><div class="t">按住圆柄左右拖 · 一拖之间，沙退绿进</div><div class="s">458 万亩青绿，是这样一寸寸铺开的</div></div>' +
+      '</div></section>';
+  }
+  function ecoStepsPanel(d) {
+    return '<section class="panel eco-i" data-name="壹|生态治沙" style="--c:' + d.c + ';--dk:' + d.dk + '">' +
+      '<div class="bg"><img src="img/wc/eco-strawgrid.jpg" alt=""></div>' +
+      '<div class="ei-head rv pop" style="transition-delay:.1s"><div class="ei-title kai">一张草方格 · 锁住流沙</div>' +
+      '<div class="ei-hint">点击下方步骤，看沙地里的三件事</div></div>' +
+      '<div class="ei-card rv" style="width:calc(var(--pw)*54);aspect-ratio:8/5;transition-delay:.22s">' +
+        '<svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">' +
+          '<rect width="800" height="500" fill="#f3ecda"/>' +
+          '<circle cx="690" cy="80" r="36" fill="#f2dc9c" opacity=".85"/>' +
+          '<path d="M0 210 Q240 140 480 205 T800 175 V500 H0 Z" fill="#e8d29c"/>' +
+          '<path d="M0 330 Q300 258 560 332 T800 308 V500 H0 Z" fill="#dcc086"/>' +
+          '<g id="gz1"><g stroke="#a98d58" stroke-width="2.2" opacity=".85">' +
+            '<path d="M120 360 H680 M120 400 H680 M120 440 H680 M180 330 V470 M280 330 V470 M380 330 V470 M480 330 V470 M580 330 V470 M680 330 V470"/></g>' +
+            '<g stroke="#c9a24a" stroke-width="2.4" stroke-linecap="round" opacity=".9">' +
+            '<path d="M150 358 l0 -14 M150 351 l-8 -8 M150 351 l8 -8 M255 398 l0 -14 M255 391 l-8 -8 M255 391 l8 -8 M355 358 l0 -14 M355 351 l-8 -8 M355 351 l8 -8 M455 398 l0 -14 M455 391 l-8 -8 M455 391 l8 -8"/></g></g>' +
+          '<g id="gz2"><g><ellipse cx="215" cy="378" rx="22" ry="12" fill="#55823e"/><rect x="213" y="383" width="5" height="14" fill="#6b5a34"/>' +
+            '<ellipse cx="420" cy="420" rx="26" ry="14" fill="#4f7a3a"/><rect x="418" y="427" width="5" height="15" fill="#6b5a34"/>' +
+            '<ellipse cx="580" cy="368" rx="20" ry="11" fill="#55823e"/><rect x="578" y="372" width="5" height="13" fill="#6b5a34"/></g></g>' +
+          '<g id="gz3"><g stroke="#3c5a2c" stroke-width="3" opacity=".9">' +
+            '<path d="M110 322 H700"/><path d="M130 322 V300 M230 320 V298 M330 318 V296 M430 320 V298 M530 318 V296 M630 320 V298"/></g>' +
+            '<circle cx="360" cy="286" r="9" fill="#6f9c53"/></g>' +
+        '</svg>' +
+        '<div class="ei-cap"><div class="t" id="gz-cap-t"></div><div class="s" id="gz-cap-s"></div></div>' +
+      '</div>' +
+      '<div class="ei-btns rv" style="transition-delay:.35s">' +
+        '<button class="ei-btn on" data-gz="0">① 扎草方格</button>' +
+        '<button class="ei-btn" data-gz="1">② 栽沙生苗</button>' +
+        '<button class="ei-btn" data-gz="2">③ 长效管护</button>' +
+      '</div></section>';
+  }
+  function ecoMapPanel(d) {
+    return '<section class="panel eco-i" data-name="壹|生态治沙" style="--c:' + d.c + ';--dk:' + d.dk + '">' +
+      '<div class="bg"><img src="img/wc/eco-grid.jpg" alt=""></div>' +
+      '<div class="ei-head rv pop" style="transition-delay:.1s"><div class="ei-title kai">绿色答卷 · 一图看五年</div>' +
+      '<div class="ei-hint">点击地图上的印记，看绿色如何生长</div></div>' +
+      '<div class="ei-card rv" style="width:calc(var(--pw)*56);aspect-ratio:76/34;transition-delay:.22s">' +
+        '<svg class="scene" viewBox="0 0 760 340" preserveAspectRatio="xMidYMid meet">' +
+          '<rect width="760" height="340" fill="#f5efe0"/>' +
+          '<path d="M110 95 Q210 45 380 55 Q560 65 620 120 Q665 165 600 210 Q520 262 360 255 Q190 248 130 195 Q85 150 110 95 Z" fill="#e6d2a2" stroke="#cbb078" stroke-width="2"/>' +
+          '<g stroke="#c9a96b" stroke-width="2" fill="none" stroke-dasharray="12 10" opacity=".7">' +
+            '<path d="M200 130 Q330 100 480 135 M230 180 Q380 150 540 180 M300 225 Q430 200 560 220"/></g>' +
+          '<path d="M470 205 Q530 190 585 212 L598 240 Q535 225 480 235 Z" fill="none" stroke="#6f9c53" stroke-width="2"/>' +
+          '<g stroke="#6f9c53" stroke-width="1.3" opacity=".8">' +
+            '<path d="M478 210 L590 236 M494 204 L596 228 M510 199 L600 220 M528 195 L602 214 M546 193 L604 210"/></g>' +
+          '<g transform="rotate(-38 520 148)"><path d="M520 175 L520 128 M520 128 l-9 14 M520 128 l9 14" stroke="#3c5a2c" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
+          '<text x="540" y="118" font-size="15" fill="#3c5a2c" font-weight="700">向沙海深处延伸</text>' +
+          '<text x="528" y="160" font-size="17" fill="#7a5c28" letter-spacing="6">巴丹吉林沙漠</text>' +
+          '<path d="M92 42 Q70 170 88 300" stroke="#a98d58" stroke-width="2" fill="none" stroke-dasharray="8 8" opacity=".8"/>' +
+          '<text x="52" y="150" font-size="13" fill="#8a7c5e" transform="rotate(90 52 150)" letter-spacing="4">蒙甘交界</text>' +
+          '<path d="M440 300 L488 232 L520 275 L560 225 L620 300 Z" fill="#d8bc82"/>' +
+          '<text x="480" y="322" font-size="14" fill="#7a5c28">雅布赖山</text>' +
+          '<circle cx="235" cy="292" r="7" fill="#fffdf6" stroke="#3c5a2c" stroke-width="2.5"/>' +
+          '<text x="215" y="318" font-size="14" fill="#7a5c28">巴丹吉林镇</text>' +
+          '<g class="hotspot on" data-h="0"><circle class="ring" cx="565" cy="165" r="21"/><circle class="dot" cx="565" cy="165" r="14" fill="#6f9c53" stroke="#fffdf6" stroke-width="3"/><text x="565" y="170" font-size="13" fill="#fffdf6" text-anchor="middle" font-weight="700">1</text></g>' +
+          '<g class="hotspot" data-h="1"><circle class="ring" cx="105" cy="235" r="21"/><circle class="dot" cx="105" cy="235" r="14" fill="#6f9c53" stroke="#fffdf6" stroke-width="3"/><text x="105" y="240" font-size="13" fill="#fffdf6" text-anchor="middle" font-weight="700">2</text></g>' +
+          '<g class="hotspot" data-h="2"><circle class="ring" cx="480" cy="205" r="21"/><circle class="dot" cx="480" cy="205" r="14" fill="#6f9c53" stroke="#fffdf6" stroke-width="3"/><text x="480" y="210" font-size="13" fill="#fffdf6" text-anchor="middle" font-weight="700">3</text></g>' +
+          '<g class="hotspot" data-h="3"><circle class="ring" cx="235" cy="255" r="21"/><circle class="dot" cx="235" cy="255" r="14" fill="#6f9c53" stroke="#fffdf6" stroke-width="3"/><text x="235" y="260" font-size="13" fill="#fffdf6" text-anchor="middle" font-weight="700">4</text></g>' +
+        '</svg>' +
+        '<div class="ei-cap"><div class="t" id="map-cap-t"></div><div class="s" id="map-cap-s"></div></div>' +
+      '</div>' +
+      '<div class="ei-btns rv" style="transition-delay:.35s">' +
+        '<button class="ei-btn on" data-map="0">① 工程固沙</button>' +
+        '<button class="ei-btn" data-map="1">② 蒙甘联防</button>' +
+        '<button class="ei-btn" data-map="2">③ 肉苁蓉</button>' +
+        '<button class="ei-btn" data-map="3">④ 城镇管护</button>' +
+      '</div></section>';
+  }
+  function ecoInteractivePanels(d) { return ecoComparePanel(d) + ecoStepsPanel(d) + ecoMapPanel(d); }
+  /* 大漠五绝 · 逐一点亮（照片待补，img 留空则弹「待补充」占位） */
+  var ECO_WU = [
+    { k: '峰', label: '奇峰', x: 52, y: 24, cap: '必鲁图峰 · 世界最高固定沙山', img: 'img/wc/wu-peak-wc.jpg' },
+    { k: '沙', label: '鸣沙', x: 88, y: 36, cap: '滑沙而下 · 沙鸣如钟', img: 'img/wc/wu-sand-wc.jpg' },
+    { k: '庙', label: '古庙', x: 73, y: 56, cap: '巴丹吉林庙 · 沙漠腹地的「沙漠故宫」', img: 'img/wc/wu-temple-wc.jpg' },
+    { k: '湖', label: '湖泊', x: 40, y: 66, cap: '五彩湖 · 沙山环抱的湖泊群', img: 'img/wc/wu-lake-wc.jpg' },
+    { k: '泉', label: '神泉', x: 15, y: 82, cap: '音德日图神泉 · 百泉喷涌常年不涸', img: 'img/wc/wu-spring-wc.jpg' }
+  ];
+  function ecoWuPanel(d, ci) {
+    var hotHtml = ECO_WU.map(function (w, i) {
+      return '<div class="wu-hot kai" data-wu="' + i + '" style="left:' + w.x + '%;top:' + w.y + '%">' + w.k + '</div>' +
+        '<div class="wu-mini kai" style="left:' + w.x + '%;top:calc(' + w.y + '% + var(--ph)*4.6)">' + w.label + '</div>';
+    }).join('');
+    return '<section class="panel eco-i" data-name="' + NUM_CN[ci] + '|' + d.name + '" style="--c:' + d.c + ';--dk:' + d.dk + '">' +
+      '<div class="bg"><img src="img/wc/eco-wu-bg.jpg" alt=""></div>' +
+      '<div class="ei-head rv pop" style="transition-delay:.1s"><div class="ei-title kai">大漠五绝 · 逐一点亮</div>' +
+      '<div class="ei-hint">点一点印记，弹出实景照片 · 集齐巴丹吉林的五张名片</div></div>' +
+      '<div class="ei-card rv" style="width:calc(var(--pw)*56);aspect-ratio:76/34;transition-delay:.22s">' +
+        '<img class="wu-scene" src="img/wc/eco-wu-bg.jpg" alt="">' +
+        hotHtml +
+        '<div class="ei-cap"><div class="t" id="wu-count">已点亮 0 / 5 · 集齐「大漠五绝」</div></div>' +
+      '</div>' +
+      '<div class="wu-pop" id="wu-pop"></div>' +
+    '</section>';
+  }
+  function initEcoPanels() {
+    /* 拖动对比手柄 */
+    document.querySelectorAll('.cmp').forEach(function (card) {
+      var sand = card.querySelector('.cmp-sand'), edge = card.querySelector('.cmp-edge'), handle = card.querySelector('.cmp-handle');
+      var p = .5;
+      function apply() {
+        sand.style.width = ((1 - p) * 100).toFixed(2) + '%';
+        edge.style.left = (p * 100).toFixed(2) + '%';
+        handle.style.left = (p * 100).toFixed(2) + '%';
+      }
+      apply();
+      var sx = 0, sp = 0, dragging = false, len = 1;
+      function axis(e) { return scroller.classList.contains('fix') ? e.clientY : e.clientX; }
+      handle.addEventListener('pointerdown', function (e) {
+        dragging = true; sx = axis(e); sp = p;
+        var r = card.getBoundingClientRect();
+        len = scroller.classList.contains('fix') ? r.height : r.width;
+        handle.setPointerCapture(e.pointerId);
+        e.preventDefault(); e.stopPropagation();
+      });
+      handle.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        p = Math.max(.06, Math.min(.94, sp + (axis(e) - sx) / len));
+        apply(); e.preventDefault(); e.stopPropagation();
+      });
+      function endDrag(e) { if (dragging) { dragging = false; if (e) e.stopPropagation(); } }
+      handle.addEventListener('pointerup', endDrag, true);
+      handle.addEventListener('pointercancel', endDrag, true);
+      handle.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
+      handle.addEventListener('touchmove', function (e) { e.stopPropagation(); }, { passive: true });
+    });
+    /* 草方格步骤 */
+    var gzT = document.getElementById('gz-cap-t'), gzS = document.getElementById('gz-cap-s'), gzGroups = [1, 2, 3].map(function (n) { return document.getElementById('gz' + n); });
+    function setGz(i) {
+      gzGroups.forEach(function (g, j) { if (g) g.style.opacity = j <= i ? 1 : .18; });
+      gzT.textContent = ECO_STEP_CAPS[i].t; gzS.textContent = ECO_STEP_CAPS[i].s;
+      document.querySelectorAll('[data-gz]').forEach(function (b) { b.classList.toggle('on', +b.dataset.gz === i); });
+    }
+    setGz(0);
+    /* 一图看五年 */
+    var mapT = document.getElementById('map-cap-t'), mapS = document.getElementById('map-cap-s');
+    var hots = document.querySelectorAll('.hotspot');
+    function setMap(i) {
+      mapT.textContent = ECO_MAP_CAPS[i].t; mapS.textContent = ECO_MAP_CAPS[i].s;
+      hots.forEach(function (h) { h.classList.toggle('on', +h.dataset.h === i); });
+      document.querySelectorAll('[data-map]').forEach(function (b) { b.classList.toggle('on', +b.dataset.map === i); });
+    }
+    setMap(0);
+    /* 大漠五绝 · 逐一点亮 */
+    var wuPop = document.getElementById('wu-pop'), wuCount = document.getElementById('wu-count');
+    if (wuPop) {
+      var lit = 0;
+      wuPop.addEventListener('click', function () { wuPop.classList.remove('show'); wuPop.innerHTML = ''; });
+      document.querySelectorAll('.wu-hot').forEach(function (h) {
+        h.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var w = ECO_WU[+h.dataset.wu];
+          if (!h.classList.contains('on')) {
+            h.classList.add('on'); lit++;
+            wuCount.textContent = lit >= 5 ? '大漠五绝 · 已集齐！' : '已点亮 ' + lit + ' / 5 · 集齐「大漠五绝」';
+          }
+          wuPop.innerHTML = '<div class="ph">' + (w.img ? '<img src="' + w.img + '" alt="">' : '<div class="noimg kai">实景照片 · 待补充</div>') +
+            '<div class="cap kai"><span class="seal kai">' + w.k + '</span>' + w.label + ' · ' + w.cap + '</div></div>';
+          wuPop.classList.add('show');
+        });
+      });
+    }
+    /* 点击委派 */
+    stage.addEventListener('click', function (e) {
+      var gz = e.target.closest('[data-gz]'); if (gz) { setGz(+gz.dataset.gz); return; }
+      var mp = e.target.closest('[data-map]'); if (mp) { setMap(+mp.dataset.map); return; }
+      var hs = e.target.closest('.hotspot'); if (hs) { setMap(+hs.dataset.h); return; }
+    });
+  }
+
+  CH.forEach(function (d, i) {
+    /* 三个章节转场页已按用户要求删除（t1/t2/t3）
+    if (i === 1) html += transPanel(TRANS.t1, CH.slice(1, 4));
+    if (i === 4) html += transPanel(TRANS.t2, CH.slice(4, 7));
+    if (i === 7) html += transPanel(TRANS.t3, CH.slice(7, 8)); */
+
+    var flip = i % 2 === 1;
+    var L = flip ? 'right' : 'left';   /* A 屏文字主体侧 */
+    var R = flip ? 'left' : 'right';
+    var statsA = d.stats.slice(0, 2);
+    var statsB = d.stats.slice(2);
+
+    /* ===== A 屏：主画 + 考题 + 作答便签 ===== */
+    html += '<section class="panel" data-name="' + NUM_CN[i] + '|' + d.name + '" style="--c:' + d.c + ';--dk:' + d.dk + '">' +
+      '<div class="bg' + (d.art ? ' art' : '') + '"><img src="' + d.bg + '" alt="' + d.name + '"></div>' +
+      dunesHtml(d) +
+      '<div class="seal-sq kai rv pop" style="' + L + ':2.8%;top:7%;--rot:2deg;transition-delay:.1s">' + NUM_CN[i] + '</div>' +
+      '<div class="plate rv pop" style="' + L + ':8.5%;top:9%;--rot:-1.2deg;transition-delay:.15s">' +
+        '<div class="p-tag kai">' + d.group.split('·')[1] + '</div>' +
+        '<div class="p-name kai">' + d.name + '</div>' +
+        '<div class="p-sub">' + d.group + '</div>' +
+      '</div>' +
+      '<div class="bubble kai rv" style="' + L + ':8.5%;top:calc(9.5% + var(--ph)*17.5);transition-delay:.3s">' +
+        '<span class="b-tag">考题 ' + (i + 1) + '/8</span>' +
+        '<div class="b-t">' + d.q + '</div>' +
+      '</div>' +
+      '<div class="sticky rv up" style="' + L + ':8.5%;bottom:calc(var(--ph)*7.5);transition-delay:.42s">' +
+        '<div class="s-tag kai">作答 · 阿拉善右旗</div>' +
+        beatsHtml(d) +
+      '</div>' +
+      numtagHtml(statsA[0], R, 'top:12%', 'm1', .5) +
+      numtagHtml(statsA[1], R, 'top:30%', 'm2', .64);
+
+    if (!d.bg2) {
+      /* 单屏章（医疗卫生）：引语 + 剩余数据全部放在本屏 */
+      if (d.quote) html += sayHtml(d, L, 'top:41%', true, .55);
+      html += numtagHtml(statsB[0], R, 'top:60%', 'm3', .78) +
+              numtagHtml(statsB[1], R, 'top:79%', 'm1', .9);
+    }
+    html += '</section>';
+
+    /* ===== B 屏：人物细节 + 引语 + 落笔 ===== */
+    if (d.bg2) {
+      var L2 = flip ? 'left' : 'right';
+      var R2 = flip ? 'right' : 'left';
+      var pc = null;
+      if (d.quote && d.quote[2]) pc = { src: d.quote[2], cap: d.quote[3], pos: d.quote[4], cls: d.quote[5] };
+      else if (d.pc && d.pc[0]) pc = { src: d.pc[0], cap: d.pc[1], pos: d.pc[2] };
+      html += '<section class="panel" data-name="' + NUM_CN[i] + '|' + d.name + '" style="--c:' + d.c + ';--dk:' + d.dk + '">' +
+        '<div class="bg"><img src="' + d.bg2 + '" alt=""></div>' +
+        dunesHtml(d) +
+        '<div class="plate-mini kai rv pop" style="' + L2 + ':6%;top:6.5%;transition-delay:.12s"><b>' + NUM_CN[i] + '</b>' + d.name + '</div>';
+      if (d.quote) html += sayHtml(d, L2, 'top:15%', true, .3);
+      if (pc) html += photoCardHtml(pc.src, pc.cap, L2, (pc.pos || 'top:40%'), .45, (d.id === 'eco' ? 'as-note ' : '') + (pc.cls ? pc.cls + ' ' : '') + ['v2', '', 'v3'][i % 3]);
+      html += numtagHtml(statsB[0], R2, 'top:10%', 'm1', .4) +
+              numtagHtml(statsB[1], R2, 'top:27%', 'm2', .54);
+      /* 续页左下角手记（如住建：从再续页移入） */
+      if (d.bnote) {
+        html += '<div class="sticky rv up" style="' + R2 + ':8.5%;bottom:calc(var(--ph)*7);max-width:calc(var(--pw)*40);transition-delay:.66s">' +
+          '<div class="s-tag kai">手记</div><div class="s-t kai" style="font-size:clamp(13px,calc(var(--ph)*2.2),19px);line-height:1.8">' + d.bnote + '</div></div>';
+      }
+      if (d.pol && d.pol.length) {
+        html += polaroidHtml(d.pol[0], R2, '12%;bottom:7%', .68);
+        if (!d.more) html += '<div class="sticky q rv up" style="' + L2 + ':8.5%;bottom:calc(var(--ph)*2.5);transition-delay:.8s">' +
+          '<div class="seal kai"><span>答</span></div><div class="s-t kai">' + d.end + '</div></div>';
+      } else if (pc && pc.src && !d.more) {
+        html += '<div class="sticky q rv up" style="' + R2 + ':8.5%;bottom:calc(var(--ph)*6);max-width:calc(var(--pw)*37);transition-delay:.8s">' +
+          '<div class="seal kai"><span>答</span></div><div class="s-t kai">' + d.end + '</div></div>';
+      } else if (!d.more) {
+        /* 无照片卡：金句便签放右下（手机竖屏视角呈左下，避让人物主体） */
+        html += '<div class="sticky q rv up" style="right:8.5%;bottom:calc(var(--ph)*6);max-width:calc(var(--pw)*46);transition-delay:.6s">' +
+          '<div class="seal kai"><span>答</span></div><div class="s-t kai" style="font-size:clamp(16px,calc(var(--ph)*2.9),26px)">' + d.end + '</div></div>';
+      }
+      html += '</section>';
+    }
+    /* 生态章互动屏：沙退绿进 / 草方格三步 / 一图看五年 */
+    if (d.id === 'eco') html += ecoInteractivePanels(d);
+    /* 文旅章互动屏：大漠五绝 · 逐一点亮（B 屏之后） */
+    if (d.id === 'tour') html += ecoWuPanel(d, i);
+
+    /* ===== 后续屏（more 数组）：每张代表图独立成屏 ===== */
+    if (d.more && d.more.length) {
+      var SUF = ['再续', '三续', '四续', '五续'];
+      d.more.forEach(function (m, mi) {
+        var L3 = (mi % 2 === 0) ? (flip ? 'left' : 'right') : (flip ? 'right' : 'left');
+        var R3 = (L3 === 'left') ? 'right' : 'left';
+        html += '<section class="panel" data-name="' + NUM_CN[i] + '|' + d.name + '" style="--c:' + d.c + ';--dk:' + d.dk + '">' +
+          '<div class="bg"><img src="' + m.bg + '" alt=""></div>' +
+          dunesHtml(d) +
+          '<div class="plate-mini kai rv pop" style="' + R3 + ':6%;top:6.5%;transition-delay:.12s"><b>' + NUM_CN[i] + '</b>' + d.name + '</div>';
+        if (m.note) {
+          html += '<div class="sticky rv up" style="' + L3 + ':8.5%;top:11%;max-width:calc(var(--pw)*40);transition-delay:.3s">' +
+            '<div class="s-tag kai">手记</div><div class="s-t kai" style="font-size:clamp(13px,calc(var(--ph)*2.2),19px);line-height:1.8">' + m.note + '</div></div>';
+        }
+        if (m.pc) {
+          /* 守边三续：卡放左上角空景（其余屏沿用默认侧）；pc[3] 可传尺寸类（如 xs/sm） */
+          var mSide = (d.id === 'border' && mi === 1) ? R3 : L3;
+          html += photoCardHtml(m.pc[0], m.pc[1], mSide, (m.pc[2] || 'top:40%'), .5, (m.pc[3] || '') + (d.id === 'border' && mi === 1 ? ' sm' : '') + ['v3', 'v2', ''][(i + mi) % 3]);
+        }
+        if (m.pol && m.pol.length) {
+          html += polaroidHtml(m.pol[0], R3, '10%;top:21%', .6);
+          if (m.pol[1]) html += polaroidHtml(m.pol[1], R3, '10%;bottom:5%', .72);
+        }
+        if (m.end) {
+          if (m.pc) {
+            html += '<div class="sticky q rv up" style="' + R3 + ':8.5%;bottom:calc(var(--ph)*6);max-width:calc(var(--pw)*37);transition-delay:.8s">' +
+              '<div class="seal kai"><span>答</span></div><div class="s-t kai">' + m.end + '</div></div>';
+          } else {
+            html += '<div class="sticky q rv up" style="right:8.5%;bottom:calc(var(--ph)*6);max-width:calc(var(--pw)*46);transition-delay:.6s">' +
+              '<div class="seal kai"><span>答</span></div><div class="s-t kai" style="font-size:clamp(16px,calc(var(--ph)*2.9),26px)">' + m.end + '</div></div>';
+          }
+        }
+        html += '</section>';
+      });
+    }
+  });
+
+  /* ---- 卷尾 ---- */
+  html += '<section class="panel" id="p-fin">' +
+    '<div class="bg art"><img src="' + C.ending.bg + '" alt=""></div>' +
+    '<div class="cover-c mid">' +
+      '<div class="cover-plate rv pop" style="--rot:-1deg">' +
+        '<div class="t kai" style="font-size:clamp(42px,calc(var(--ph)*9.6),82px)">' + C.ending.title + '</div>' +
+      '</div>' +
+      '<div class="fin-q kai rv" style="transition-delay:.2s">' + C.ending.lead + '</div>' +
+      '<div class="fin-list">' +
+        CH.map(function (d) {
+          var st = d.stats[0];
+          return '<div class="fi rv" style="--c:' + d.c + ';--dk:' + d.dk + ';transition-delay:.3s"><div class="fn">' + d.name + '</div><div class="fv">' + st[0] + '<i>' + st[1] + '</i></div><div class="fl">' + st[2] + '</div></div>';
+        }).join('') +
+      '</div>' +
+      '<div class="fin-end kai rv" style="transition-delay:.5s;font-size:clamp(16px,calc(var(--ph)*2.8),26px)">' + C.ending.end1 + '</div>' +
+      '<div class="fin-end kai rv" style="transition-delay:.58s;font-size:clamp(14px,calc(var(--ph)*2.3),21px)">' + C.ending.end2 + '</div>' +
+      '<div class="cover-org rv" style="transition-delay:.66s">' + C.ending.org + '</div>' +
+    '</div>' +
+  '</section>';
+
+  track.innerHTML = html;
+
+  /* ================= 数字与浮现 ================= */
+  function countUp(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    var target = parseFloat(el.dataset.num);
+    var dec = (el.dataset.num.split('.')[1] || '').length;
+    var t0 = null;
+    function step(now) {
+      if (!t0) t0 = now;
+      var p = Math.min((now - t0) / 1400, 1);
+      p = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * p).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var stage = document.getElementById('scroller');
+  var ui = document.getElementById('ui');
+  var progress = document.getElementById('progress');
+  var chip = document.getElementById('chip');
+  var chipN = document.getElementById('chip-n');
+  var chipT = document.getElementById('chip-t');
+  var hintR = document.querySelector('.hint-right');
+  var panelW = stage.clientWidth, maxX = 0, x = 0, rafId = null;
+
+  function render() {
+    track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+    progress.style.width = (maxX ? x / maxX * 100 : 0) + '%';
+    var nP = track.querySelectorAll('.panel').length;
+    var idx = Math.max(0, Math.min(nP - 1, Math.round(x / panelW)));
+    var pn = track.children[idx];
+    var nm = pn && pn.dataset && pn.dataset.name ? pn.dataset.name.split('|') : null;
+    if (nm) { chipN.textContent = nm[0] + ' ·'; chipT.textContent = nm[1]; chip.classList.add('show'); }
+    else chip.classList.remove('show');
+    if (hintR && x > panelW * .12) hintR.style.opacity = '0';
+    updateReveal();
+  }
+  function clampX() { x = Math.max(0, Math.min(maxX, x)); }
+
+  var revealed = {};
+  function revealPanel(i) {
+    if (revealed[i]) return;
+    revealed[i] = 1;
+    var p = track.children[i];
+    if (!p) return;
+    p.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
+    p.querySelectorAll('b[data-num]').forEach(countUp);
+  }
+  function updateReveal() {
+    var nPanels = track.querySelectorAll('.panel').length;
+    for (var i = 0; i < nPanels; i++) {
+      if (!revealed[i] && i * panelW < x + panelW * .72) revealPanel(i);
+    }
+  }
+
+  function stopAnim() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+  function animateTo(target, dur) {
+    stopAnim();
+    var from = x, t0 = null;
+    target = Math.max(0, Math.min(maxX, target));
+    function step(now) {
+      if (!t0) t0 = now;
+      var p = Math.min((now - t0) / dur, 1);
+      p = 1 - Math.pow(1 - p, 3);
+      x = from + (target - from) * p;
+      render();
+      if (p < 1) rafId = requestAnimationFrame(step); else rafId = null;
+    }
+    rafId = requestAnimationFrame(step);
+  }
+  function momentum(v0) {
+    stopAnim();
+    function step() {
+      x += v0 * 16;
+      v0 *= .9;
+      clampX(); render();
+      if (Math.abs(v0) > .12 && x > 0 && x < maxX) rafId = requestAnimationFrame(step);
+      else { rafId = null; animateTo(Math.round(x / panelW) * panelW, 380); }
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  var touchOn = false, lastP = 0, lastT = 0, v = 0;
+  function axisP(t) { return scroller.classList.contains('fix') ? t.clientY : t.clientX; }
+  stage.addEventListener('touchstart', function (e) {
+    stopAnim(); touchOn = true; lastP = axisP(e.touches[0]); lastT = performance.now(); v = 0;
+  }, { passive: true });
+  stage.addEventListener('touchmove', function (e) {
+    if (!touchOn) return;
+    e.preventDefault();
+    var p = axisP(e.touches[0]), now = performance.now();
+    var dd = lastP - p;
+    x += dd; clampX(); render();
+    var dt = Math.max(now - lastT, 1);
+    v = Math.max(-3, Math.min(3, dd / dt));
+    lastP = p; lastT = now;
+  }, { passive: false });
+  stage.addEventListener('touchend', function () {
+    touchOn = false;
+    if (Math.abs(v) > .08) momentum(v);
+    else animateTo(Math.round(x / panelW) * panelW, 380);
+  });
+  stage.addEventListener('wheel', function (e) {
+    e.preventDefault(); stopAnim();
+    x += (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX);
+    clampX(); render();
+    clearTimeout(stage._wt);
+    stage._wt = setTimeout(function () { animateTo(Math.round(x / panelW) * panelW, 380); }, 160);
+  }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); animateTo((Math.round(x / panelW) + 1) * panelW, 520); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); animateTo((Math.round(x / panelW) - 1) * panelW, 520); }
+  });
+
+  function measure() {
+    panelW = stage.clientWidth;
+    var nPanels = track.querySelectorAll('.panel').length;
+    maxX = panelW * (nPanels - 1);
+    clampX(); render();
+  }
+  addEventListener('resize', measure);
+  measure(); /* 初始化滚动边界 */
+  initEcoPanels(); /* 生态章互动组件：拖动手柄 / 步骤 / 印记 */
+
+  /* ================= 横竖屏管理 ================= */
+  var root = document.documentElement;
+  function isLandscapeReal() { return innerWidth > innerHeight * 1.05; }
+  var fixTimer = null;
+  function setFix(on) {
+    var was = scroller.classList.contains('fix');
+    if (on === was) return;
+    scroller.classList.toggle('fix', on);
+    ui.classList.toggle('fix', on);
+    if (on) {
+      var sw = Math.max(innerWidth, innerHeight), sh = Math.min(innerWidth, innerHeight);
+      root.style.setProperty('--pw', sw / 100 + 'px');
+      root.style.setProperty('--ph', sh / 100 + 'px');
+      root.style.setProperty('--sw', sw + 'px');
+      root.style.setProperty('--sh', sh + 'px');
+    } else {
+      root.style.removeProperty('--pw'); root.style.removeProperty('--ph');
+      root.style.removeProperty('--sw'); root.style.removeProperty('--sh');
+    }
+    setTimeout(measure, 60);
+  }
+  function scheduleOrient() {
+    if (isLandscapeReal()) {
+      clearTimeout(fixTimer); fixTimer = null;
+      setFix(false);
+    } else if (!scroller.classList.contains('fix') && !fixTimer) {
+      fixTimer = setTimeout(function () { fixTimer = null; if (!isLandscapeReal()) setFix(true); }, 300);
+    }
+  }
+  addEventListener('resize', scheduleOrient);
+  addEventListener('orientationchange', function () {
+    setTimeout(scheduleOrient, 80); setTimeout(scheduleOrient, 400); setTimeout(scheduleOrient, 1000);
+  });
+  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', scheduleOrient);
+  setInterval(scheduleOrient, 500);
+  scheduleOrient();
+
+  /* ================= 加载页 ================= */
+  var lbar = document.getElementById('lbar');
+  var pct = 0, loaded = false;
+  var tick = setInterval(function () {
+    pct = Math.min(pct + Math.random() * 18, loaded ? 100 : 88);
+    lbar.style.width = pct + '%';
+    if (pct >= 100) {
+      clearInterval(tick);
+      var l = document.getElementById('loader');
+      l.classList.add('out');
+      setTimeout(function () { l.style.display = 'none'; }, 800);
+      requestAnimationFrame(function () {
+        document.querySelectorAll('#p-cover .rv').forEach(function (el, i) {
+          setTimeout(function () { el.classList.add('on'); }, 150 + i * 160);
+        });
+        revealed[0] = 1;
+      });
+    }
+  }, 110);
+  Promise.all(Array.prototype.map.call(document.querySelectorAll('.panel img'), function (im) {
+    return new Promise(function (res) {
+      if (im.complete) return res();
+      im.onload = im.onerror = res;
+      setTimeout(res, 4000);
+    });
+  })).then(function () { loaded = true; });
+  setTimeout(function () { loaded = true; }, 3500);
+})();
+</script>
+</body>
+</html>

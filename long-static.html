@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>生态治沙长卷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --c: #6f9c53; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6efdd; font-family: 'Noto Serif SC', serif; width: 520px; }
+  .wrap { width: 520px; padding: 18px 20px 26px; }
+  .hd { text-align: center; padding: 8px 0 4px; }
+  .hd h1 { font-family: 'Ma Shan Zheng', cursive; font-size: 34px; color: #4e7a3a; margin: 0; letter-spacing: 4px; }
+  .hd p { margin: 6px 0 0; font-size: 13px; color: #8a7a63; letter-spacing: 2px; }
+  .long { margin-top: 6px; }
+  .lsec { margin: 18px 0 8px; }
+  .sec-t { font-family: 'Ma Shan Zheng', cursive; font-size: 21px; color: var(--c); margin: 0 0 2px; }
+  .sec-d { font-size: 12.5px; color: #8a7a63; margin: 0 0 10px; }
+  .stp { font-size: 14.5px; font-weight: 700; color: #6b5d3f; margin: 14px 0 6px; }
+  .cmp-wrap { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(60,45,20,.12); }
+  .cmp { display: block; width: 100%; height: auto; }
+  .dia, .lmap { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .lmap .hl { opacity: 1 !important; }
+  .lmap .cb { opacity: 0 !important; }
+  .dia .hl { opacity: .12; }
+  .dia[data-step="1"] .hl1, .dia[data-step="2"] .hl2, .dia[data-step="3"] .hl3 { opacity: 1; }
+  .dia .cb { opacity: 0; }
+  .dia[data-step="1"] .cb1, .dia[data-step="2"] .cb2, .dia[data-step="3"] .cb3 { opacity: 1; }
+  .long-close { font-size: 13px; line-height: 1.8; color: #5c5240; font-style: italic;
+    background: rgba(0,0,0,.035); border-radius: 8px; padding: 11px 14px; margin: 14px 0 4px; text-align: center; }
+  .gold .gol { opacity: 1 !important; }
+  .gold .bdg { opacity: 1 !important; transform: none !important; }
+  .gold-btn { display: none !important; }
+  .gold-quote { display: block !important; }
+  .sealmap .mk .dot { opacity: 1 !important; filter: none !important; transform: none !important; }
+  .sealmap .mk .nb { opacity: 1 !important; }
+  .sealmap .bigseal { opacity: .93 !important; transform: none !important; }
+  .sealmap .rays { opacity: 1 !important; }
+  .seal-progress { display: none !important; }
+  .seal-final { display: block !important; }
+  .act-card .ok { border-color: #6f9c53 !important; background: #6f9c53 !important; color: #fff !important; }
+  .act-done { display: block !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <h1>五载绘绿沙海间</h1>
+    <p>答卷 · 奋进五年 | 生态治沙篇</p>
+  </div>
+<div class="long">
+    
+
+    <!-- ① 沙退绿进 · 对比滑块 -->
+    <section class="lsec">
+      <h3 class="sec-t">沙退 · 绿进</h3>
+      <p class="sec-d">如今 · 绿进沙退</p>
+      <div class="cmp-wrap">
+        <svg class="cmp" viewBox="0 0 500 330" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="cfg" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M0,0 H30 M0,0 V30" stroke="#c9a86a" stroke-width="2" fill="none"/>
+            </pattern>
+            <clipPath id="cmpClip"><rect class="cmpClip" x="0" y="0" width="500" height="330"/></clipPath>
+          </defs>
+          <!-- 五年前（底图：黄沙，手柄在最左时的初始状态） -->
+          <g>
+            <rect width="500" height="330" fill="#f3e8d0"/>
+            <circle cx="428" cy="52" r="18" fill="#e8d3a8" opacity="0.7"/>
+            <path d="M0,178 Q90,142 180,172 Q270,202 360,170 Q450,142 500,174 L500,330 L0,330 Z" fill="#dcbd82"/>
+            <path d="M0,238 Q120,206 250,234 Q380,262 500,230 L500,330 L0,330 Z" fill="#cfae72"/>
+            <path d="M40,118 Q80,106 120,118 M300,88 Q340,76 380,88 M180,148 Q220,136 260,148 M420,140 Q455,130 490,142" stroke="#b99a62" stroke-width="2.5" fill="none" stroke-dasharray="10 8" stroke-linecap="round" opacity="0.8"/>
+            <g stroke="#a98a5a" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <path d="M110,270 v-18 m0,6 l-9,-9 m9,9 l9,-10"/>
+              <path d="M330,296 v-15 m0,5 l-8,-8 m8,8 l8,-9"/>
+              <path d="M430,300 v-14 m0,5 l-8,-8 m8,8 l8,-8"/>
+            </g>
+          </g>
+          <!-- 如今（裁剪层：随手柄向右展开，绿色从左漫过沙海） -->
+          <g clip-path="url(#cmpClip)">
+            <rect width="500" height="330" fill="#e6efd8"/>
+            <circle cx="428" cy="52" r="22" fill="#f0cf8e" opacity="0.9"/>
+            <path d="M0,196 Q100,170 200,190 Q300,212 400,190 Q455,178 500,192 L500,330 L0,330 Z" fill="#d9c08a"/>
+            <rect y="210" width="500" height="120" fill="#e2df9f"/>
+            <rect y="210" width="500" height="120" fill="url(#cfg)" opacity="0.9"/>
+            <path d="M0,198 Q100,174 200,193 Q300,214 400,193 Q455,182 500,195 L500,216 Q250,228 0,216 Z" fill="#8fb573" opacity="0.55"/>
+            <g>
+              <ellipse cx="80" cy="248" rx="15" ry="9" fill="#6f9c53"/><ellipse cx="90" cy="243" rx="9" ry="6" fill="#8fb573"/>
+              <ellipse cx="170" cy="272" rx="16" ry="10" fill="#6f9c53"/><ellipse cx="180" cy="266" rx="9" ry="6" fill="#8fb573"/>
+              <ellipse cx="258" cy="246" rx="14" ry="9" fill="#6f9c53"/>
+              <ellipse cx="345" cy="276" rx="17" ry="10" fill="#6f9c53"/><ellipse cx="356" cy="270" rx="9" ry="6" fill="#8fb573"/>
+              <ellipse cx="430" cy="250" rx="14" ry="9" fill="#6f9c53"/>
+            </g>
+            <g stroke="#7c5330" stroke-width="2" stroke-linecap="round">
+              <line x1="130" y1="300" x2="130" y2="284"/><ellipse cx="130" cy="279" rx="8" ry="6" fill="#6f9c53" stroke="none"/>
+              <line x1="290" y1="306" x2="290" y2="289"/><ellipse cx="290" cy="284" rx="8" ry="6" fill="#6f9c53" stroke="none"/>
+              <line x1="400" y1="298" x2="400" y2="282"/><ellipse cx="400" cy="277" rx="8" ry="6" fill="#6f9c53" stroke="none"/>
+            </g>
+            <!-- 治沙新绿：两棵树 -->
+            <g stroke-linecap="round">
+              <line x1="310" y1="252" x2="310" y2="228" stroke="#7c5330" stroke-width="3.5"/>
+              <circle cx="310" cy="216" r="16" fill="#5e8f47"/><circle cx="300" cy="222" r="10" fill="#7aa85e"/><circle cx="321" cy="223" r="9" fill="#7aa85e"/>
+              <line x1="468" y1="262" x2="468" y2="242" stroke="#7c5330" stroke-width="3.5"/>
+              <circle cx="468" cy="230" r="14" fill="#5e8f47"/><circle cx="459" cy="236" r="9" fill="#7aa85e"/><circle cx="478" cy="236" r="8" fill="#7aa85e"/>
+            </g>
+          </g>
+          <!-- 分隔线与手柄 -->
+          <g class="cmpDiv" transform="translate(250,0)">
+            <line x1="0" y1="0" x2="0" y2="330" stroke="#6f9c53" stroke-width="2.5"/>
+            <circle cx="0" cy="165" r="17" fill="#fdfaf2" stroke="#6f9c53" stroke-width="2"/>
+            <path d="M-8,165 l6,-6 m-6,6 l6,6 M8,165 l-6,-6 m6,6 l-6,6" stroke="#6f9c53" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <g class="lbl-past" font-family="'Noto Serif SC',serif">
+            <rect x="14" y="14" width="66" height="26" rx="13" fill="#fdfaf2" opacity="0.92"/>
+            <text x="47" y="32" text-anchor="middle" font-size="13" fill="#8a6320">五年前</text>
+          </g>
+          <g class="lbl-now" font-family="'Noto Serif SC',serif">
+            <rect x="420" y="14" width="66" height="26" rx="13" fill="#fdfaf2" opacity="0.92"/>
+            <text x="453" y="32" text-anchor="middle" font-size="13" fill="#4e7a3a">如今</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ② 草方格三步 · 图内讲解气泡 -->
+    <section class="lsec">
+      <h3 class="sec-t">一张草方格 · 锁住流沙</h3>
+      <p class="sec-d">点击步骤，看沙地里的三件事</p>
+      <p class="stp">① 扎草方格</p>
+<svg class="dia" data-step="1" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="cfg2" width="34" height="34" patternUnits="userSpaceOnUse">
+            <path d="M0,0 H34 M0,0 V34" stroke="#c9a86a" stroke-width="2.2" fill="none"/>
+          </pattern>
+        </defs>
+        <rect width="500" height="300" rx="12" fill="#f8f2e2" stroke="#e5dcc5"/>
+        <circle cx="440" cy="46" r="19" fill="#f0cf8e" opacity="0.9"/>
+        <path d="M0,146 Q120,108 240,138 Q360,166 500,126 L500,300 L0,300 Z" fill="#eed9a8"/>
+        <path d="M0,203 Q150,172 300,196 Q400,210 500,194 L500,300 L0,300 Z" fill="#e4cb92"/>
+        <path d="M0,203 Q150,172 300,196 Q400,210 500,194 L500,300 L0,300 Z" fill="url(#cfg2)" opacity="0.5"/>
+        <!-- 底层沙生植物（淡） -->
+        <g opacity="0.4" stroke="#7c5330" stroke-width="2" stroke-linecap="round">
+          <line x1="120" y1="236" x2="120" y2="220"/><ellipse cx="120" cy="213" rx="13" ry="8" fill="#8fb573" stroke="none"/>
+          <line x1="392" y1="228" x2="392" y2="213"/><ellipse cx="392" cy="206" rx="12" ry="8" fill="#8fb573" stroke="none"/>
+          <line x1="215" y1="262" x2="215" y2="247"/><ellipse cx="215" cy="240" rx="12" ry="8" fill="#8fb573" stroke="none"/>
+        </g>
+        <!-- hl1 扎草方格：治沙工人（左）+ 加重的方格线（右） -->
+        <g class="hl hl1">
+          <circle cx="140" cy="238" r="34" fill="none" stroke="#6f9c53" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke="#b9822f" stroke-width="3" stroke-linecap="round" opacity="0.95">
+            <path d="M255,226 h120 M252,242 h126 M258,258 h116"/>
+            <path d="M278,212 v56 M312,209 v60 M346,212 v56"/>
+          </g>
+          <g stroke-linecap="round">
+            <circle cx="140" cy="212" r="6.5" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+            <path d="M140,219 q-5,11 -3,18" stroke="#4a6a9e" stroke-width="4" fill="none"/>
+            <path d="M140,224 l17,9" stroke="#e8c39a" stroke-width="3.5" fill="none"/>
+            <path d="M137,237 l-6,12 M137,237 l7,11" stroke="#7c5330" stroke-width="3" fill="none"/>
+            <g stroke="#c9a86a" stroke-width="2.5">
+              <path d="M162,228 l8,-7 M165,233 l9,-6 M161,237 l8,-5"/>
+            </g>
+          </g>
+        </g>
+        <!-- hl2 栽沙生苗：梭梭摇曳扎根 + 肉苁蓉破土 -->
+        <g class="hl hl2">
+          <g class="hx-sway">
+            <g stroke="#7c5330" stroke-width="2.6" fill="none" stroke-linecap="round">
+              <line x1="245" y1="248" x2="245" y2="220"/>
+              <path d="M245,232 l-13,-12 M245,236 l13,-13 M245,226 l-8,-10 M245,228 l9,-10"/>
+            </g>
+            <ellipse cx="245" cy="210" rx="19" ry="11" fill="#6f9c53"/>
+            <ellipse cx="235" cy="204" rx="9" ry="5.5" fill="#8fb573"/>
+            <ellipse cx="255" cy="205" rx="7" ry="4.5" fill="#8fb573"/>
+            <animateTransform attributeName="transform" type="rotate" values="-2 245 246; 2 245 246; -2 245 246" dur="3s" repeatCount="indefinite"/>
+          </g>
+          <g stroke="#a98a5a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.8">
+            <path d="M245,248 q-10,8 -18,13 M245,248 q10,8 18,13 M245,248 q0,9 3,15"/>
+          </g>
+          <g class="hx-glow">
+            <!-- 肉苁蓉：塔状花序破沙而出（奶黄鳞叶、顶端泛紫） -->
+            <g transform="translate(286,250) scale(1.18) translate(-286,-250)">
+              <path d="M286,214 C278,221 276,236 279,246 C280,250 292,250 293,246 C296,236 294,221 286,214 Z" fill="#f0e3ae" stroke="#ab8c4c" stroke-width="1.2"/>
+              <g stroke="#c9a95e" stroke-width="1.3" fill="none" stroke-linecap="round">
+                <path d="M281,224 q5,3 10,0 M280,231 q6,3 12,0 M280,238 q6,3 12,0 M281,244 q5,2.5 10,0"/>
+              </g>
+              <g fill="#8f72b8">
+                <circle cx="284" cy="217.5" r="1.5"/><circle cx="288" cy="219.5" r="1.4"/><circle cx="283.5" cy="222" r="1.3"/><circle cx="287" cy="223.5" r="1.1"/>
+              </g>
+              <path d="M286,248 v5" stroke="#a4763f" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(316,250) scale(1.12) translate(-316,-250)">
+              <path d="M316,221 C309,227 307,239 310,247 C311,250.5 321,250.5 322,247 C325,239 323,227 316,221 Z" fill="#ede0a6" stroke="#ab8c4c" stroke-width="1.2"/>
+              <g stroke="#c9a95e" stroke-width="1.3" fill="none" stroke-linecap="round">
+                <path d="M312,229 q4.5,2.5 9,0 M311,235 q5.5,3 11,0 M312,242 q4.5,2.5 9,0"/>
+              </g>
+              <g fill="#8f72b8">
+                <circle cx="314.5" cy="224" r="1.4"/><circle cx="318" cy="226" r="1.3"/><circle cx="315.5" cy="228" r="1.1"/>
+              </g>
+              <path d="M316,249 v4" stroke="#a4763f" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <animate attributeName="opacity" values="1;0.6;1" dur="2.4s" repeatCount="indefinite"/>
+          </g>
+          <circle cx="300" cy="232" r="32" fill="none" stroke="#c05a44" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke="#6f9c53" stroke-width="2" stroke-linecap="round" opacity="0.9">
+            <path d="M264,196 l4,-4 M270,189 l3,-3 M336,196 l-4,-4 M330,189 l-3,-3"/>
+          </g>
+          <text x="300" y="180" text-anchor="middle" font-size="12" fill="#a4553d">肉苁蓉 · "沙漠人参"</text>
+        </g>
+        <!-- hl3 长效管护：管护员 + 新苗成行 -->
+        <g class="hl hl3">
+          <circle cx="128" cy="234" r="36" fill="none" stroke="#4e7a3a" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke-linecap="round">
+            <circle cx="118" cy="210" r="6" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+            <path d="M118,217 q4,11 2,18" stroke="#4e7a3a" stroke-width="4" fill="none"/>
+            <path d="M118,222 l-13,8" stroke="#e8c39a" stroke-width="3.5" fill="none"/>
+            <path d="M120,235 l-5,12 M120,235 l6,11" stroke="#7c5330" stroke-width="3" fill="none"/>
+            <circle cx="146" cy="214" r="6" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+            <path d="M146,221 q-4,11 -2,17" stroke="#8a6320" stroke-width="4" fill="none"/>
+            <path d="M146,226 l12,9" stroke="#e8c39a" stroke-width="3.5" fill="none"/>
+            <path d="M144,238 l-5,11 M144,238 l7,10" stroke="#7c5330" stroke-width="3" fill="none"/>
+          </g>
+          <g stroke="#7c5330" stroke-width="2" stroke-linecap="round">
+            <line x1="102" y1="262" x2="102" y2="254"/><line x1="120" y1="266" x2="120" y2="258"/>
+            <line x1="140" y1="266" x2="140" y2="258"/><line x1="158" y1="262" x2="158" y2="254"/>
+          </g>
+          <g fill="#8fb573">
+            <ellipse cx="102" cy="251" rx="5" ry="4"/><ellipse cx="120" cy="255" rx="5" ry="4"/>
+            <ellipse cx="140" cy="255" rx="5" ry="4"/><ellipse cx="158" cy="251" rx="5" ry="4"/>
+          </g>
+        </g>
+        <!-- 图内讲解气泡 -->
+        <g class="cb cb1">
+          <rect x="52" y="288" width="0" height="0"/>
+          <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#6f9c53" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="277" text-anchor="middle" font-size="14" fill="#4e7a3a">麦草扎入沙中 · 一格一格，锁住流沙</text>
+        </g>
+        <g class="cb cb2">
+          <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#c05a44" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="277" text-anchor="middle" font-size="14" fill="#a4553d">梭梭扎根固沙 · 根上接种肉苁蓉，治沙又增收</text>
+        </g>
+        <g class="cb cb3">
+          <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#4e7a3a" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="277" text-anchor="middle" font-size="14" fill="#4e7a3a">三分造、七分管 · 补植补造，绿色留得住</text>
+        </g>
+      </svg>
+<p class="stp">② 栽沙生苗</p>
+<svg class="dia" data-step="2" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="cfg2" width="34" height="34" patternUnits="userSpaceOnUse">
+            <path d="M0,0 H34 M0,0 V34" stroke="#c9a86a" stroke-width="2.2" fill="none"/>
+          </pattern>
+        </defs>
+        <rect width="500" height="300" rx="12" fill="#f8f2e2" stroke="#e5dcc5"/>
+        <circle cx="440" cy="46" r="19" fill="#f0cf8e" opacity="0.9"/>
+        <path d="M0,146 Q120,108 240,138 Q360,166 500,126 L500,300 L0,300 Z" fill="#eed9a8"/>
+        <path d="M0,203 Q150,172 300,196 Q400,210 500,194 L500,300 L0,300 Z" fill="#e4cb92"/>
+        <path d="M0,203 Q150,172 300,196 Q400,210 500,194 L500,300 L0,300 Z" fill="url(#cfg2)" opacity="0.5"/>
+        <!-- 底层沙生植物（淡） -->
+        <g opacity="0.4" stroke="#7c5330" stroke-width="2" stroke-linecap="round">
+          <line x1="120" y1="236" x2="120" y2="220"/><ellipse cx="120" cy="213" rx="13" ry="8" fill="#8fb573" stroke="none"/>
+          <line x1="392" y1="228" x2="392" y2="213"/><ellipse cx="392" cy="206" rx="12" ry="8" fill="#8fb573" stroke="none"/>
+          <line x1="215" y1="262" x2="215" y2="247"/><ellipse cx="215" cy="240" rx="12" ry="8" fill="#8fb573" stroke="none"/>
+        </g>
+        <!-- hl1 扎草方格：治沙工人（左）+ 加重的方格线（右） -->
+        <g class="hl hl1">
+          <circle cx="140" cy="238" r="34" fill="none" stroke="#6f9c53" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke="#b9822f" stroke-width="3" stroke-linecap="round" opacity="0.95">
+            <path d="M255,226 h120 M252,242 h126 M258,258 h116"/>
+            <path d="M278,212 v56 M312,209 v60 M346,212 v56"/>
+          </g>
+          <g stroke-linecap="round">
+            <circle cx="140" cy="212" r="6.5" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+            <path d="M140,219 q-5,11 -3,18" stroke="#4a6a9e" stroke-width="4" fill="none"/>
+            <path d="M140,224 l17,9" stroke="#e8c39a" stroke-width="3.5" fill="none"/>
+            <path d="M137,237 l-6,12 M137,237 l7,11" stroke="#7c5330" stroke-width="3" fill="none"/>
+            <g stroke="#c9a86a" stroke-width="2.5">
+              <path d="M162,228 l8,-7 M165,233 l9,-6 M161,237 l8,-5"/>
+            </g>
+          </g>
+        </g>
+        <!-- hl2 栽沙生苗：梭梭摇曳扎根 + 肉苁蓉破土 -->
+        <g class="hl hl2">
+          <g class="hx-sway">
+            <g stroke="#7c5330" stroke-width="2.6" fill="none" stroke-linecap="round">
+              <line x1="245" y1="248" x2="245" y2="220"/>
+              <path d="M245,232 l-13,-12 M245,236 l13,-13 M245,226 l-8,-10 M245,228 l9,-10"/>
+            </g>
+            <ellipse cx="245" cy="210" rx="19" ry="11" fill="#6f9c53"/>
+            <ellipse cx="235" cy="204" rx="9" ry="5.5" fill="#8fb573"/>
+            <ellipse cx="255" cy="205" rx="7" ry="4.5" fill="#8fb573"/>
+            <animateTransform attributeName="transform" type="rotate" values="-2 245 246; 2 245 246; -2 245 246" dur="3s" repeatCount="indefinite"/>
+          </g>
+          <g stroke="#a98a5a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.8">
+            <path d="M245,248 q-10,8 -18,13 M245,248 q10,8 18,13 M245,248 q0,9 3,15"/>
+          </g>
+          <g class="hx-glow">
+            <!-- 肉苁蓉：塔状花序破沙而出（奶黄鳞叶、顶端泛紫） -->
+            <g transform="translate(286,250) scale(1.18) translate(-286,-250)">
+              <path d="M286,214 C278,221 276,236 279,246 C280,250 292,250 293,246 C296,236 294,221 286,214 Z" fill="#f0e3ae" stroke="#ab8c4c" stroke-width="1.2"/>
+              <g stroke="#c9a95e" stroke-width="1.3" fill="none" stroke-linecap="round">
+                <path d="M281,224 q5,3 10,0 M280,231 q6,3 12,0 M280,238 q6,3 12,0 M281,244 q5,2.5 10,0"/>
+              </g>
+              <g fill="#8f72b8">
+                <circle cx="284" cy="217.5" r="1.5"/><circle cx="288" cy="219.5" r="1.4"/><circle cx="283.5" cy="222" r="1.3"/><circle cx="287" cy="223.5" r="1.1"/>
+              </g>
+              <path d="M286,248 v5" stroke="#a4763f" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(316,250) scale(1.12) translate(-316,-250)">
+              <path d="M316,221 C309,227 307,239 310,247 C311,250.5 321,250.5 322,247 C325,239 323,227 316,221 Z" fill="#ede0a6" stroke="#ab8c4c" stroke-width="1.2"/>
+              <g stroke="#c9a95e" stroke-width="1.3" fill="none" stroke-linecap="round">
+                <path d="M312,229 q4.5,2.5 9,0 M311,235 q5.5,3 11,0 M312,242 q4.5,2.5 9,0"/>
+              </g>
+              <g fill="#8f72b8">
+                <circle cx="314.5" cy="224" r="1.4"/><circle cx="318" cy="226" r="1.3"/><circle cx="315.5" cy="228" r="1.1"/>
+              </g>
+              <path d="M316,249 v4" stroke="#a4763f" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <animate attributeName="opacity" values="1;0.6;1" dur="2.4s" repeatCount="indefinite"/>
+          </g>
+          <circle cx="300" cy="232" r="32" fill="none" stroke="#c05a44" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke="#6f9c53" stroke-width="2" stroke-linecap="round" opacity="0.9">
+            <path d="M264,196 l4,-4 M270,189 l3,-3 M336,196 l-4,-4 M330,189 l-3,-3"/>
+          </g>
+          <text x="300" y="180" text-anchor="middle" font-size="12" fill="#a4553d">肉苁蓉 · "沙漠人参"</text>
+        </g>
+        <!-- hl3 长效管护：管护员 + 新苗成行 -->
+        <g class="hl hl3">
+          <circle cx="128" cy="234" r="36" fill="none" stroke="#4e7a3a" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke-linecap="round">
+            <circle cx="118" cy="210" r="6" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+            <path d="M118,217 q4,11 2,18" stroke="#4e7a3a" stroke-width="4" fill="none"/>
+            <path d="M118,222 l-13,8" stroke="#e8c39a" stroke-width="3.5" fill="none"/>
+            <path d="M120,235 l-5,12 M120,235 l6,11" stroke="#7c5330" stroke-width="3" fill="none"/>
+            <circle cx="146" cy="214" r="6" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+            <path d="M146,221 q-4,11 -2,17" stroke="#8a6320" stroke-width="4" fill="none"/>
+            <path d="M146,226 l12,9" stroke="#e8c39a" stroke-width="3.5" fill="none"/>
+            <path d="M144,238 l-5,11 M144,238 l7,10" stroke="#7c5330" stroke-width="3" fill="none"/>
+          </g>
+          <g stroke="#7c5330" stroke-width="2" stroke-linecap="round">
+            <line x1="102" y1="262" x2="102" y2="254"/><line x1="120" y1="266" x2="120" y2="258"/>
+            <line x1="140" y1="266" x2="140" y2="258"/><line x1="158" y1="262" x2="158" y2="254"/>
+          </g>
+          <g fill="#8fb573">
+            <ellipse cx="102" cy="251" rx="5" ry="4"/><ellipse cx="120" cy="255" rx="5" ry="4"/>
+            <ellipse cx="140" cy="255" rx="5" ry="4"/><ellipse cx="158" cy="251" rx="5" ry="4"/>
+          </g>
+        </g>
+        <!-- 图内讲解气泡 -->
+        <g class="cb cb1">
+          <rect x="52" y="288" width="0" height="0"/>
+          <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#6f9c53" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="277" text-anchor="middle" font-size="14" fill="#4e7a3a">麦草扎入沙中 · 一格一格，锁住流沙</text>
+        </g>
+        <g class="cb cb2">
+          <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#c05a44" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="277" text-anchor="middle" font-size="14" fill="#a4553d">梭梭扎根固沙 · 根上接种肉苁蓉，治沙又增收</text>
+        </g>
+        <g class="cb cb3">
+          <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#4e7a3a" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="277" text-anchor="middle" font-size="14" fill="#4e7a3a">三分造、七分管 · 补植补造，绿色留得住</text>
+        </g>
+      </svg>
+<p class="stp">③ 长效管护</p>
+<svg class="dia" data-step="3" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="cfg2" width="34" height="34" patternUnits="userSpaceOnUse">
+            <path d="M0,0 H34 M0,0 V34" stroke="#c9a86a" stroke-width="2.2" fill="none"/>
+          </pattern>
+        </defs>
+        <rect width="500" height="300" rx="12" fill="#f8f2e2" stroke="#e5dcc5"/>
+        <circle cx="440" cy="46" r="19" fill="#f0cf8e" opacity="0.9"/>
+        <path d="M0,146 Q120,108 240,138 Q360,166 500,126 L500,300 L0,300 Z" fill="#eed9a8"/>
+        <path d="M0,203 Q150,172 300,196 Q400,210 500,194 L500,300 L0,300 Z" fill="#e4cb92"/>
+        <path d="M0,203 Q150,172 300,196 Q400,210 500,194 L500,300 L0,300 Z" fill="url(#cfg2)" opacity="0.5"/>
+        <!-- 底层沙生植物（淡） -->
+        <g opacity="0.4" stroke="#7c5330" stroke-width="2" stroke-linecap="round">
+          <line x1="120" y1="236" x2="120" y2="220"/><ellipse cx="120" cy="213" rx="13" ry="8" fill="#8fb573" stroke="none"/>
+          <line x1="392" y1="228" x2="392" y2="213"/><ellipse cx="392" cy="206" rx="12" ry="8" fill="#8fb573" stroke="none"/>
+          <line x1="215" y1="262" x2="215" y2="247"/><ellipse cx="215" cy="240" rx="12" ry="8" fill="#8fb573" stroke="none"/>
+        </g>
+        <!-- hl1 扎草方格：治沙工人（左）+ 加重的方格线（右） -->
+        <g class="hl hl1">
+          <circle cx="140" cy="238" r="34" fill="none" stroke="#6f9c53" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke="#b9822f" stroke-width="3" stroke-linecap="round" opacity="0.95">
+            <path d="M255,226 h120 M252,242 h126 M258,258 h116"/>
+            <path d="M278,212 v56 M312,209 v60 M346,212 v56"/>
+          </g>
+          <g stroke-linecap="round">
+            <circle cx="140" cy="212" r="6.5" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+            <path d="M140,219 q-5,11 -3,18" stroke="#4a6a9e" stroke-width="4" fill="none"/>
+            <path d="M140,224 l17,9" stroke="#e8c39a" stroke-width="3.5" fill="none"/>
+            <path d="M137,237 l-6,12 M137,237 l7,11" stroke="#7c5330" stroke-width="3" fill="none"/>
+            <g stroke="#c9a86a" stroke-width="2.5">
+              <path d="M162,228 l8,-7 M165,233 l9,-6 M161,237 l8,-5"/>
+            </g>
+          </g>
+        </g>
+        <!-- hl2 栽沙生苗：梭梭摇曳扎根 + 肉苁蓉破土 -->
+        <g class="hl hl2">
+          <g class="hx-sway">
+            <g stroke="#7c5330" stroke-width="2.6" fill="none" stroke-linecap="round">
+              <line x1="245" y1="248" x2="245" y2="220"/>
+              <path d="M245,232 l-13,-12 M245,236 l13,-13 M245,226 l-8,-10 M245,228 l9,-10"/>
+            </g>
+            <ellipse cx="245" cy="210" rx="19" ry="11" fill="#6f9c53"/>
+            <ellipse cx="235" cy="204" rx="9" ry="5.5" fill="#8fb573"/>
+            <ellipse cx="255" cy="205" rx="7" ry="4.5" fill="#8fb573"/>
+            <animateTransform attributeName="transform" type="rotate" values="-2 245 246; 2 245 246; -2 245 246" dur="3s" repeatCount="indefinite"/>
+          </g>
+          <g stroke="#a98a5a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.8">
+            <path d="M245,248 q-10,8 -18,13 M245,248 q10,8 18,13 M245,248 q0,9 3,15"/>
+          </g>
+          <g class="hx-glow">
+            <!-- 肉苁蓉：塔状花序破沙而出（奶黄鳞叶、顶端泛紫） -->
+            <g transform="translate(286,250) scale(1.18) translate(-286,-250)">
+              <path d="M286,214 C278,221 276,236 279,246 C280,250 292,250 293,246 C296,236 294,221 286,214 Z" fill="#f0e3ae" stroke="#ab8c4c" stroke-width="1.2"/>
+              <g stroke="#c9a95e" stroke-width="1.3" fill="none" stroke-linecap="round">
+                <path d="M281,224 q5,3 10,0 M280,231 q6,3 12,0 M280,238 q6,3 12,0 M281,244 q5,2.5 10,0"/>
+              </g>
+              <g fill="#8f72b8">
+                <circle cx="284" cy="217.5" r="1.5"/><circle cx="288" cy="219.5" r="1.4"/><circle cx="283.5" cy="222" r="1.3"/><circle cx="287" cy="223.5" r="1.1"/>
+              </g>
+              <path d="M286,248 v5" stroke="#a4763f" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(316,250) scale(1.12) translate(-316,-250)">
+              <path d="M316,221 C309,227 307,239 310,247 C311,250.5 321,250.5 322,247 C325,239 323,227 316,221 Z" fill="#ede0a6" stroke="#ab8c4c" stroke-width="1.2"/>
+              <g stroke="#c9a95e" stroke-width="1.3" fill="none" stroke-linecap="round">
+                <path d="M312,229 q4.5,2.5 9,0 M311,235 q5.5,3 11,0 M312,242 q4.5,2.5 9,0"/>
+              </g>
+              <g fill="#8f72b8">
+                <circle cx="314.5" cy="224" r="1.4"/><circle cx="318" cy="226" r="1.3"/><circle cx="315.5" cy="228" r="1.1"/>
+              </g>
+              <path d="M316,249 v4" stroke="#a4763f" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <animate attributeName="opacity" values="1;0.6;1" dur="2.4s" repeatCount="indefinite"/>
+          </g>
+          <circle cx="300" cy="232" r="32" fill="none" stroke="#c05a44" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke="#6f9c53" stroke-width="2" stroke-linecap="round" opacity="0.9">
+            <path d="M264,196 l4,-4 M270,189 l3,-3 M336,196 l-4,-4 M330,189 l-3,-3"/>
+          </g>
+          <text x="300" y="180" text-anchor="middle" font-size="12" fill="#a4553d">肉苁蓉 · "沙漠人参"</text>
+        </g>
+        <!-- hl3 长效管护：管护员 + 新苗成行 -->
+        <g class="hl hl3">
+          <circle cx="128" cy="234" r="36" fill="none" stroke="#4e7a3a" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke-linecap="round">
+            <circle cx="118" cy="210" r="6" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+            <path d="M118,217 q4,11 2,18" stroke="#4e7a3a" stroke-width="4" fill="none"/>
+            <path d="M118,222 l-13,8" stroke="#e8c39a" stroke-width="3.5" fill="none"/>
+            <path d="M120,235 l-5,12 M120,235 l6,11" stroke="#7c5330" stroke-width="3" fill="none"/>
+            <circle cx="146" cy="214" r="6" fill="#e8c39a" stroke="#7c5330" stroke-width="1.5"/>
+            <path d="M146,221 q-4,11 -2,17" stroke="#8a6320" stroke-width="4" fill="none"/>
+            <path d="M146,226 l12,9" stroke="#e8c39a" stroke-width="3.5" fill="none"/>
+            <path d="M144,238 l-5,11 M144,238 l7,10" stroke="#7c5330" stroke-width="3" fill="none"/>
+          </g>
+          <g stroke="#7c5330" stroke-width="2" stroke-linecap="round">
+            <line x1="102" y1="262" x2="102" y2="254"/><line x1="120" y1="266" x2="120" y2="258"/>
+            <line x1="140" y1="266" x2="140" y2="258"/><line x1="158" y1="262" x2="158" y2="254"/>
+          </g>
+          <g fill="#8fb573">
+            <ellipse cx="102" cy="251" rx="5" ry="4"/><ellipse cx="120" cy="255" rx="5" ry="4"/>
+            <ellipse cx="140" cy="255" rx="5" ry="4"/><ellipse cx="158" cy="251" rx="5" ry="4"/>
+          </g>
+        </g>
+        <!-- 图内讲解气泡 -->
+        <g class="cb cb1">
+          <rect x="52" y="288" width="0" height="0"/>
+          <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#6f9c53" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="277" text-anchor="middle" font-size="14" fill="#4e7a3a">麦草扎入沙中 · 一格一格，锁住流沙</text>
+        </g>
+        <g class="cb cb2">
+          <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#c05a44" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="277" text-anchor="middle" font-size="14" fill="#a4553d">梭梭扎根固沙 · 根上接种肉苁蓉，治沙又增收</text>
+        </g>
+        <g class="cb cb3">
+          <rect x="52" y="256" width="396" height="32" rx="16" fill="#fdfaf2" stroke="#4e7a3a" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="277" text-anchor="middle" font-size="14" fill="#4e7a3a">三分造、七分管 · 补植补造，绿色留得住</text>
+        </g>
+      </svg>
+          </section>
+
+    <!-- ③ 一图看五年 · 可点亮交互地图 -->
+    <section class="lsec">
+      <h3 class="sec-t">绿色答卷 · 一图看五年</h3>
+      <p class="sec-d">点击地图上的印记，看绿色如何生长</p>
+      <svg class="lmap" data-sp="1" viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="cfg3" width="26" height="26" patternUnits="userSpaceOnUse">
+            <path d="M0,0 H26 M0,0 V26" stroke="#6f9c53" stroke-width="2" fill="none"/>
+          </pattern>
+        </defs>
+        <rect width="500" height="520" rx="12" fill="#f8f2e2" stroke="#e5dcc5"/>
+        <!-- 指北针 -->
+        <g opacity="0.6">
+          <circle cx="450" cy="48" r="16" fill="none" stroke="#b09a72" stroke-width="1.5"/>
+          <path d="M450,36 l5,15 -5,-4 -5,4 Z" fill="#b09a72"/>
+          <text x="450" y="76" text-anchor="middle" font-size="11" fill="#8a7a63">北</text>
+        </g>
+        <!-- 蒙甘交界 -->
+        <path d="M62,96 Q46,210 60,320 Q70,420 54,494" stroke="#a98a5a" stroke-width="2" stroke-dasharray="8 7" fill="none" opacity="0.7"/>
+        <text x="30" y="128" font-size="12" fill="#a98a5a" writing-mode="tb" letter-spacing="4">蒙甘交界</text>
+        <!-- 巴丹吉林沙漠 -->
+        <path d="M95,88 Q200,56 300,80 Q396,102 406,170 Q414,226 340,256 Q250,292 160,262 Q80,238 78,170 Q82,112 95,88 Z" fill="#eed9a8" stroke="#dcbd82" stroke-width="2.5"/>
+        <path d="M132,152 q42,-18 84,0 M242,132 q42,-16 82,2 M182,206 q46,-18 96,0 M300,196 q36,-14 70,2" stroke="#cfae72" stroke-width="2" fill="none" stroke-dasharray="9 7" stroke-linecap="round" opacity="0.85"/>
+        <text x="242" y="172" text-anchor="middle" font-size="16" fill="#8a6320" letter-spacing="2">巴丹吉林沙漠</text>
+        <!-- 雅布赖山 -->
+        <path d="M296,394 L338,350 L364,378 L398,338 L432,372 L458,356 L474,382 L474,396 L296,396 Z" fill="#c9a06a" opacity="0.85"/>
+        <text x="404" y="414" text-anchor="middle" font-size="12" fill="#8a6320">雅布赖山</text>
+        <!-- 三个肉苁蓉基地（梭梭点） -->
+        <g opacity="0.55">
+          <circle cx="322" cy="326" r="5" fill="#8fb573"/><circle cx="366" cy="308" r="5" fill="#8fb573"/><circle cx="352" cy="356" r="5" fill="#8fb573"/>
+        </g>
+        <!-- 巴丹吉林镇 -->
+        <g opacity="0.75">
+          <rect x="128" y="424" width="24" height="16" fill="#d9c08a" stroke="#7c5330" stroke-width="1.5"/>
+          <path d="M125,424 L140,412 L155,424 Z" fill="#c05a44" opacity="0.8"/>
+        </g>
+        <text x="140" y="458" text-anchor="middle" font-size="12" fill="#5c5240">巴丹吉林镇</text>
+        <!-- hl1 工程固沙：草方格锁边带 + 指向沙海深处的箭头 -->
+        <g class="hl hl1">
+          <path d="M298,258 Q364,244 406,192 L418,206 Q372,262 304,276 Z" fill="url(#cfg3)" opacity="0.9" stroke="#6f9c53" stroke-width="1.5"/>
+          <g stroke="#4e7a3a" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M348,158 L322,112 M322,112 l-3,13 M322,112 l12,6"/>
+          </g>
+          <text x="330" y="100" text-anchor="middle" font-size="12" fill="#4e7a3a">向沙海深处延伸</text>
+        </g>
+        <!-- hl2 蒙甘联防：两面旗 + 握手 -->
+        <g class="hl hl2">
+          <g stroke-linecap="round">
+            <line x1="96" y1="304" x2="96" y2="262" stroke="#7c5330" stroke-width="2.5"/>
+            <path d="M96,262 L130,271 L96,281 Z" fill="#6f9c53"/>
+            <text x="112" y="256" font-size="12" fill="#4e7a3a">阿右旗</text>
+            <line x1="96" y1="356" x2="96" y2="316" stroke="#7c5330" stroke-width="2.5"/>
+            <path d="M96,316 L130,325 L96,334 Z" fill="#c05a44"/>
+            <text x="112" y="312" font-size="12" fill="#a4553d">民勤县</text>
+          </g>
+          <path d="M92,286 Q150,322 92,352" stroke="#6f9c53" stroke-width="2.5" fill="none" stroke-dasharray="7 6"/>
+          <circle cx="136" cy="320" r="13" fill="#fdfaf2" stroke="#6f9c53" stroke-width="2"/>
+          <path d="M130,320 h12 M130,320 l3,-3 m-3,3 l3,3 M142,320 l-3,-3 m3,3 l-3,3" stroke="#4e7a3a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- hl3 肉苁蓉产业：基地高亮 + 大数字 -->
+        <g class="hl hl3">
+          <g fill="none" stroke="#c05a44" stroke-width="2" stroke-dasharray="5 4">
+            <circle cx="322" cy="326" r="12"/><circle cx="366" cy="308" r="12"/><circle cx="352" cy="356" r="12"/>
+          </g>
+          <g stroke="#c9a86a" stroke-width="3" stroke-linecap="round">
+            <line x1="322" y1="340" x2="322" y2="333"/><line x1="366" y1="322" x2="366" y2="315"/><line x1="352" y1="370" x2="352" y2="363"/>
+          </g>
+          <text x="238" y="330" text-anchor="middle" font-size="30" font-weight="700" fill="#a4553d">11.38</text>
+          <text x="238" y="350" text-anchor="middle" font-size="13" fill="#8a6320">万亩 · 肉苁蓉接种</text>
+        </g>
+        <!-- hl4 城镇管护：镇区高亮 + 面积对比柱 -->
+        <g class="hl hl4">
+          <circle cx="140" cy="430" r="26" fill="none" stroke="#4e7a3a" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke="#4e7a3a" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M212,462 L212,448 M212,448 l-6,8 M212,448 l8,6" opacity="0"/>
+            <path d="M200,440 Q216,392 236,368 M236,368 l-12,4 M236,368 l-2,12"/>
+          </g>
+          <rect x="186" y="450" width="26" height="12" fill="#d9c08a" stroke="#8a6320" stroke-width="1.5"/>
+          <rect x="220" y="402" width="26" height="60" fill="#8fb573" stroke="#4e7a3a" stroke-width="1.5"/>
+          <text x="199" y="476" text-anchor="middle" font-size="11" fill="#8a6320">1135</text>
+          <text x="233" y="396" text-anchor="middle" font-size="11" font-weight="700" fill="#4e7a3a">5480</text>
+          <text x="262" y="436" font-size="12" fill="#4e7a3a">管护面积</text>
+        </g>
+        <!-- 数字印记（可点击） -->
+        <g class="mk" data-sp="1">
+          <circle cx="300" cy="188" r="14" fill="#6f9c53" stroke="#fdfaf2" stroke-width="2.5"/>
+          <text x="300" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#fdfaf2">1</text>
+        </g>
+        <g class="mk" data-sp="2">
+          <circle cx="72" cy="302" r="14" fill="#6f9c53" stroke="#fdfaf2" stroke-width="2.5"/>
+          <text x="72" y="307" text-anchor="middle" font-size="14" font-weight="700" fill="#fdfaf2">2</text>
+        </g>
+        <g class="mk" data-sp="3">
+          <circle cx="346" cy="340" r="14" fill="#6f9c53" stroke="#fdfaf2" stroke-width="2.5"/>
+          <text x="346" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#fdfaf2">3</text>
+        </g>
+        <g class="mk" data-sp="4">
+          <circle cx="140" cy="430" r="14" fill="#6f9c53" stroke="#fdfaf2" stroke-width="2.5"/>
+          <text x="140" y="435" text-anchor="middle" font-size="14" font-weight="700" fill="#fdfaf2">4</text>
+        </g>
+        <!-- 图内讲解气泡 -->
+        <g class="cb cb1">
+          <rect x="28" y="464" width="444" height="42" rx="21" fill="#fdfaf2" stroke="#6f9c53" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="482" text-anchor="middle" font-size="13.5" fill="#4e7a3a">"三北"六期 · 东南缘流沙区治理加快推进</text>
+          <text x="250" y="499" text-anchor="middle" font-size="11.5" fill="#8a7a63">草方格铺向沙海深处，锁住流动沙丘</text>
+        </g>
+        <g class="cb cb2">
+          <rect x="28" y="464" width="444" height="42" rx="21" fill="#fdfaf2" stroke="#6f9c53" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="482" text-anchor="middle" font-size="13.5" fill="#4e7a3a">携手甘肃民勤 · 跨区域联防联治</text>
+          <text x="250" y="499" text-anchor="middle" font-size="11.5" fill="#8a7a63">共同构筑防风固沙生态屏障</text>
+        </g>
+        <g class="cb cb3">
+          <rect x="28" y="464" width="444" height="42" rx="21" fill="#fdfaf2" stroke="#c05a44" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="482" text-anchor="middle" font-size="13.5" fill="#a4553d">阿拉腾朝格 · 曼德拉 · 雅布赖 3个万亩基地</text>
+          <text x="250" y="499" text-anchor="middle" font-size="11.5" fill="#8a7a63">治沙与增收同频共进</text>
+        </g>
+        <g class="cb cb4">
+          <rect x="28" y="464" width="444" height="42" rx="21" fill="#fdfaf2" stroke="#4e7a3a" stroke-width="1.5" opacity="0.97"/>
+          <text x="250" y="482" text-anchor="middle" font-size="13.5" fill="#4e7a3a">巴丹吉林镇及周边绿化管护</text>
+          <text x="250" y="499" text-anchor="middle" font-size="11.5" fill="#8a7a63">1135 亩 → 5480 亩，长效管护留住绿色</text>
+        </g>
+      </svg>
+          </section>
+
+    <!-- ④ 收束 · 大数字场景 -->
+    <svg class="dia final" viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+      <rect width="500" height="270" rx="12" fill="#f6efdd" stroke="#e5dcc5"/>
+      <circle cx="110" cy="72" r="26" fill="#f0cf8e" opacity="0.95"/>
+      <path d="M0,182 Q120,148 250,172 Q380,196 500,164 L500,270 L0,270 Z" fill="#e4cb92"/>
+      <path d="M0,212 Q140,186 280,204 Q400,220 500,202 L500,270 L0,270 Z" fill="#dcbd82"/>
+      <path d="M0,182 Q120,148 250,172 Q380,196 500,164 L500,196 Q260,226 0,204 Z" fill="#8fb573" opacity="0.85"/>
+      <path d="M0,206 Q140,182 280,198 Q400,214 500,198 L500,214 Q250,238 0,220 Z" fill="#6f9c53" opacity="0.9"/>
+      <g stroke="#4e7a3a" stroke-width="2" stroke-linecap="round">
+        <line x1="96" y1="200" x2="96" y2="190"/><line x1="150" y1="206" x2="150" y2="196"/>
+        <line x1="210" y1="210" x2="210" y2="200"/><line x1="330" y1="214" x2="330" y2="204"/><line x1="410" y1="212" x2="410" y2="203"/>
+      </g>
+      <g fill="#6f9c53">
+        <ellipse cx="96" cy="186" rx="7" ry="5"/><ellipse cx="150" cy="192" rx="7" ry="5"/>
+        <ellipse cx="210" cy="196" rx="7" ry="5"/><ellipse cx="330" cy="200" rx="7" ry="5"/><ellipse cx="410" cy="199" rx="7" ry="5"/>
+      </g>
+      <text x="345" y="118" text-anchor="middle" font-size="58" font-weight="700" fill="#4e7a3a" font-family="'Noto Serif SC',serif">458</text>
+      <text x="424" y="118" font-size="19" fill="#4e7a3a" font-family="'Noto Serif SC',serif">万亩</text>
+      <text x="345" y="144" text-anchor="middle" font-size="13.5" fill="#5c5240" font-family="'Noto Serif SC',serif">五年累计完成生态建设</text>
+      <text x="345" y="164" text-anchor="middle" font-size="11" fill="#8a7a63" font-family="'Noto Serif SC',serif">人工造林 · 工程固沙 · 人工种草</text>
+    </svg>
+
+    <!-- 终章一 · 点沙成金 -->
+    <section class="lsec">
+      <h3 class="sec-t">点沙成金 · 两山答卷</h3>
+      <p class="sec-d">沙海披绿 · 产业生金</p>
+      <div class="gold-wrap">
+        <svg class="gold" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="500" height="300" rx="12" fill="#eaf1de" stroke="#e0dcc5"/>
+          <circle cx="60" cy="46" r="22" fill="#f0cf8e" opacity="0.9"/>
+          <path d="M0,168 Q120,128 250,156 Q380,184 500,146 L500,300 L0,300 Z" fill="#cfe3b4"/>
+          <path d="M0,208 Q140,178 280,198 Q400,216 500,198 L500,300 L0,300 Z" fill="#b7d497"/>
+          <path d="M0,208 Q140,178 280,198 Q400,216 500,198 L500,234 Q250,254 0,230 Z" fill="#8fb573" opacity="0.9"/>
+          <path d="M30,242 h52 M28,258 h56 M32,274 h50 M42,230 v52 M56,228 v56 M70,230 v52" stroke="#c9a86a" stroke-width="2" opacity="0.75"/>
+          <g stroke="#7c5330" stroke-width="2" stroke-linecap="round">
+            <line x1="150" y1="242" x2="150" y2="228"/><ellipse cx="150" cy="221" rx="8" ry="5.5" fill="#6f9c53" stroke="none"/>
+            <line x1="286" y1="250" x2="286" y2="236"/><ellipse cx="286" cy="229" rx="8" ry="5.5" fill="#6f9c53" stroke="none"/>
+            <line x1="398" y1="244" x2="398" y2="230"/><ellipse cx="398" cy="223" rx="8" ry="5.5" fill="#6f9c53" stroke="none"/>
+          </g>
+          <!-- 金色层：光晕漫开 -->
+          <g class="gol">
+            <rect width="500" height="300" rx="12" fill="#f2b95e" opacity="0.24"/>
+            <circle cx="60" cy="46" r="30" fill="#f5c86a" opacity="0.6"/>
+            <path d="M36,118 Q130,148 250,120 Q375,92 472,132" stroke="#d9a860" stroke-width="3" stroke-dasharray="12 9" fill="none" opacity="0.85"/>
+            <g stroke="#d9a860" stroke-width="2" stroke-linecap="round" opacity="0.9">
+              <path d="M132,232 l10,-10 M150,222 l8,-8 M368,238 l10,-10 M388,228 l8,-8"/>
+            </g>
+          </g>
+          <!-- 三本金色账本 -->
+          <g class="bdg bdg1">
+            <rect x="22" y="96" width="140" height="66" rx="10" fill="#fdf6e3" stroke="#d9a860" stroke-width="1.5"/>
+            <circle cx="46" cy="120" r="12" fill="#d9a860"/><text x="46" y="125" text-anchor="middle" font-size="12" fill="#fff">苁</text>
+            <text x="64" y="124" font-size="11" fill="#8a6320">肉苁蓉人工接种</text>
+            <text x="92" y="149" text-anchor="middle" font-size="15" font-weight="700" fill="#a4722a" font-family="'Noto Serif SC',serif">11.38 万亩</text>
+          </g>
+          <g class="bdg bdg2">
+            <rect x="180" y="96" width="140" height="66" rx="10" fill="#fdf6e3" stroke="#d9a860" stroke-width="1.5"/>
+            <circle cx="204" cy="120" r="12" fill="#c9963f"/><text x="204" y="125" text-anchor="middle" font-size="12" fill="#fff">驼</text>
+            <text x="222" y="124" font-size="11" fill="#8a6320">驼产业年产值</text>
+            <text x="250" y="149" text-anchor="middle" font-size="15" font-weight="700" fill="#a4722a" font-family="'Noto Serif SC',serif">25 亿元</text>
+          </g>
+          <g class="bdg bdg3">
+            <rect x="338" y="96" width="140" height="66" rx="10" fill="#fdf6e3" stroke="#d9a860" stroke-width="1.5"/>
+            <circle cx="362" cy="120" r="12" fill="#b9822f"/><text x="362" y="125" text-anchor="middle" font-size="12" fill="#fff">游</text>
+            <text x="380" y="124" font-size="11" fill="#8a6320">沙漠旅游收入</text>
+            <text x="408" y="149" text-anchor="middle" font-size="15" font-weight="700" fill="#a4722a" font-family="'Noto Serif SC',serif">74.69 亿元</text>
+          </g>
+          <text x="250" y="290" text-anchor="middle" font-size="11" fill="#8a6320">全旗五年 · 绿色正变成金色账本（数据源自系列各篇章）</text>
+        </svg>
+        <button class="gold-btn">点沙成金</button>
+        <p class="gold-quote">绿水青山就是金山银山——治好的沙，正在变成实实在在的好日子。</p>
+      </div>
+    </section>
+
+    <!-- 终章二 · 共答一卷 -->
+    <section class="lsec">
+      <h3 class="sec-t">共答一卷 · 你也是执笔人</h3>
+      <p class="sec-d">八份篇章答卷 · 已全部点亮</p>
+      <svg class="sealmap" viewBox="0 0 500 345" xmlns="http://www.w3.org/2000/svg">
+        <rect width="500" height="345" rx="12" fill="#f8f2e2" stroke="#e5dcc5"/>
+        <ellipse cx="250" cy="170" rx="178" ry="128" fill="none" stroke="#8fb573" stroke-width="10" opacity="0.3"/>
+        <ellipse cx="250" cy="170" rx="178" ry="128" fill="none" stroke="#6f9c53" stroke-width="3.5" opacity="0.5" stroke-dasharray="20 12"/>
+        <g class="rays" stroke="#e8b95e" stroke-width="3" stroke-linecap="round">
+          <line x1="312" y1="170" x2="338" y2="170"/><line x1="304" y1="201" x2="326" y2="214"/>
+          <line x1="281" y1="224" x2="294" y2="246"/><line x1="250" y1="232" x2="250" y2="258"/>
+          <line x1="219" y1="224" x2="206" y2="246"/><line x1="196" y1="201" x2="174" y2="214"/>
+          <line x1="188" y1="170" x2="162" y2="170"/><line x1="196" y1="139" x2="174" y2="126"/>
+          <line x1="219" y1="116" x2="206" y2="94"/><line x1="250" y1="108" x2="250" y2="82"/>
+          <line x1="281" y1="116" x2="294" y2="94"/><line x1="304" y1="139" x2="326" y2="126"/>
+        </g>
+        <g class="mk"><circle class="dot" cx="250" cy="42" r="21" fill="#6f9c53" stroke="#fdfaf2" stroke-width="2.5"/><text class="dot" x="250" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#fdfaf2">生态</text><text class="nb" x="250" y="79" text-anchor="middle" font-size="10" fill="#5c5240">458万亩</text></g>
+        <g class="mk"><circle class="dot" cx="376" cy="80" r="21" fill="#d9a860" stroke="#fdfaf2" stroke-width="2.5"/><text class="dot" x="376" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#fdfaf2">文旅</text><text class="nb" x="376" y="117" text-anchor="middle" font-size="10" fill="#5c5240">74.69亿</text></g>
+        <g class="mk"><circle class="dot" cx="428" cy="170" r="21" fill="#a4763f" stroke="#fdfaf2" stroke-width="2.5"/><text class="dot" x="428" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#fdfaf2">驼业</text><text class="nb" x="428" y="207" text-anchor="middle" font-size="10" fill="#5c5240">25亿元</text></g>
+        <g class="mk"><circle class="dot" cx="376" cy="260" r="21" fill="#8fa8b8" stroke="#fdfaf2" stroke-width="2.5"/><text class="dot" x="376" y="265" text-anchor="middle" font-size="11" font-weight="700" fill="#fdfaf2">碱业</text><text class="nb" x="376" y="297" text-anchor="middle" font-size="10" fill="#5c5240">780万吨</text></g>
+        <g class="mk"><circle class="dot" cx="250" cy="298" r="21" fill="#e8956d" stroke="#fdfaf2" stroke-width="2.5"/><text class="dot" x="250" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#fdfaf2">教体</text><text class="nb" x="250" y="333" text-anchor="middle" font-size="10" fill="#5c5240">1.9亿元</text></g>
+        <g class="mk"><circle class="dot" cx="124" cy="260" r="21" fill="#4d6272" stroke="#fdfaf2" stroke-width="2.5"/><text class="dot" x="124" y="265" text-anchor="middle" font-size="11" font-weight="700" fill="#fdfaf2">医疗</text><text class="nb" x="124" y="297" text-anchor="middle" font-size="10" fill="#5c5240">6000万+</text></g>
+        <g class="mk"><circle class="dot" cx="72" cy="170" r="21" fill="#9b7fa8" stroke="#fdfaf2" stroke-width="2.5"/><text class="dot" x="72" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#fdfaf2">住建</text><text class="nb" x="72" y="207" text-anchor="middle" font-size="10" fill="#5c5240">17.97万㎡</text></g>
+        <g class="mk"><circle class="dot" cx="124" cy="80" r="21" fill="#3d5a80" stroke="#fdfaf2" stroke-width="2.5"/><text class="dot" x="124" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#fdfaf2">边防</text><text class="nb" x="124" y="117" text-anchor="middle" font-size="10" fill="#5c5240">1.51亿元</text></g>
+        <g transform="translate(250,170)">
+          <g class="bigseal">
+            <g transform="rotate(-5)">
+              <rect x="-46" y="-46" width="92" height="92" rx="8" fill="#b8433a"/>
+              <text x="-23" y="-12" text-anchor="middle" font-size="30" fill="#fdf6ea" font-family="'Ma Shan Zheng',cursive">答</text>
+              <text x="24" y="-12" text-anchor="middle" font-size="30" fill="#fdf6ea" font-family="'Ma Shan Zheng',cursive">卷</text>
+              <text x="-23" y="34" text-anchor="middle" font-size="30" fill="#fdf6ea" font-family="'Ma Shan Zheng',cursive">五</text>
+              <text x="24" y="34" text-anchor="middle" font-size="30" fill="#fdf6ea" font-family="'Ma Shan Zheng',cursive">年</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <p class="seal-progress">已点亮 <b>0</b> / 8 · 点亮全部，盖下答卷之印</p>
+      <p class="seal-final">绿水青山就是金山银山。八份答卷，写的是同一场沙海之变——<br>这五年，阿右旗交卷；下一个五年，你我共答。</p>
+    </section>
+
+    <!-- 终章三 · 你也可以写 -->
+    <section class="lsec">
+      <h3 class="sec-t">这份答卷 · 你也可以写</h3>
+      <p class="sec-d">三份绿色行动 · 人人可为</p>
+      <div class="act-card">
+        <span class="ic">苗</span>
+        <span><b>认种一棵梭梭</b><p>通过"一亿棵梭梭"等公益项目认种沙生苗木，让一棵绿真正扎根这片沙海</p></span>
+        <span class="ok">✓</span>
+      </div>
+      <div class="act-card">
+        <span class="ic">治</span>
+        <span><b>走进沙海做志愿</b><p>参加治沙志愿服务与生态研学，亲手扎下一格草方格、栽下一株沙生苗</p></span>
+        <span class="ok">✓</span>
+      </div>
+      <div class="act-card">
+        <span class="ic">行</span>
+        <span><b>过好绿色每一天</b><p>低碳出行、节约资源、爱护草木——你的每一次绿色选择，都是在作答</p></span>
+        <span class="ok">✓</span>
+      </div>
+      <p class="act-done">点滴之行，皆是答卷。谢谢你，与阿右旗共赴下一个绿意五年。</p>
+    </section>
+
+    <div class="long-close">一张张草方格锁住黄沙，一株株沙生植物扎根生长——绿色，正成为阿拉善右旗高质量发展最鲜明的底色。</div>
+  </div></div>
+</body>
+</html>
